@@ -1,0 +1,100 @@
+diff --git a/Lean/Lynx/Modules/Erlang/erlang/Guards.lean b/Lean/Lynx/Modules/Erlang/erlang/Guards.lean
+index f72b5a7..05569c8 100644
+--- a/Lean/Lynx/Modules/Erlang/erlang/Guards.lean
++++ b/Lean/Lynx/Modules/Erlang/erlang/Guards.lean
+@@ -141,4 +141,19 @@ attribute [simp]
+   «is_list/1».eq_1 «is_list/1».eq_2 «is_list/1».eq_3
+
++/-- A successful binary guard presents the input as a list of whole bytes
++for induction using the byte-pattern lemmas. -/
++theorem «is_binary/1_eq_true» {input : Term} :
++    «is_binary/1» input = .ok Term.true ↔
++      ∃ bytes : List UInt8, input = .bitstring ⟨bytes.toArray⟩ 0 (Term.Bitstring.valid_aligned _) := by
++  constructor
++  · intro accepted
++    fun_cases «is_binary/1» input
++    · rename_i bytes valid
++      obtain ⟨⟨bs⟩⟩ := bytes
++      exact ⟨bs, rfl⟩
++    · simp [«is_binary/1»] at accepted
++  · rintro ⟨_, rfl⟩
++    rfl
++
+ /-- A proper list is a list, empty or not, so `simp` evaluates the test without
+ knowing its first constructor. -/
+diff --git a/Lean/Lynx/Term/Bitstring/Matching.lean b/Lean/Lynx/Term/Bitstring/Matching.lean
+index 228ed72..366d101 100644
+--- a/Lean/Lynx/Term/Bitstring/Matching.lean
++++ b/Lean/Lynx/Term/Bitstring/Matching.lean
+@@ -284,4 +284,15 @@ public theorem matchTail_bits (bits : List Bool) :
+   simp [matchTail, ofBits, pack_bitSize, Nat.mod_one]
+
++/-- A trailing binary pattern accepts the remainder exactly when its last
++byte is whole. This also covers the empty remainder. -/
++public theorem matchTail_binary (bytes : ByteArray) (last : Fin 8) (valid : Valid bytes last) :
++    matchTail (.bitstring bytes last valid) (.atom "all") 8 = (last == 0) := by
++  by_cases empty : bytes.size = 0
++  · simp [matchTail, bitSize, empty, valid.1 empty]
++  · by_cases full : last = 0
++    · simp [matchTail, bitSize, empty, full]
++    · simp [matchTail, bitSize, empty, full, Nat.add_mod, Nat.mod_eq_of_lt last.isLt]
++      rfl
++
+ public theorem matchEnd_bits (bits : List Bool) :
+     matchEnd (ofBits bits) = (bits.length == 0) := by
+diff --git a/Lean/LynxTest/Modules/Erlang.lean b/Lean/LynxTest/Modules/Erlang.lean
+index 5141998..1b0883c 100644
+--- a/Lean/LynxTest/Modules/Erlang.lean
++++ b/Lean/LynxTest/Modules/Erlang.lean
+@@ -5,5 +5,5 @@ meta import LynxTest.ProofAudit
+ import all Lynx.Modules.Erlang.erlang
+ import Lynx.Modules.Erlang.maps
+-import Lynx.Term.Bitstring.Construction
++import Lynx.Term.Bitstring.Matching
+ import LynxTest.Term.Compare
+ import all Lynx.Term
+@@ -315,4 +315,20 @@ theorem binary_guard_alignment (bytes : ByteArray) (bits : Fin 8)
+   split <;> simp_all
+
++-- Reading one byte from a binary always leaves another binary, even
++-- when the input held just that byte.
++theorem binary_after_byte (input value rest : Term)
++    (accepted : «is_binary/1» input = .ok Term.true)
++    (read : Term.Bitstring.matchInteger input (.integer 8) 1 false false = some (value, rest)) :
++    Term.Bitstring.matchTail rest (.atom "all") 8 = true ∧
++      «is_binary/1» rest = .ok Term.true := by
++  obtain ⟨bytes, rfl⟩ := «is_binary/1_eq_true».mp accepted
++  cases bytes with
++  | nil =>
++    simp [Term.Bitstring.matchInteger_byte_nil] at read
++  | cons b bs =>
++    rw [Term.Bitstring.matchInteger_byte] at read
++    cases read
++    exact ⟨Term.Bitstring.matchTail_binary _ _ _, rfl⟩
++
+ theorem all_partial_byte_sizes :
+     ([0, 1, 2, 3, 4, 5, 6, 7] : List (Fin 8)).map
+diff --git a/Lean/LynxTest/PublicApi.lean b/Lean/LynxTest/PublicApi.lean
+index ea5fc0b..2c1a2c8 100644
+--- a/Lean/LynxTest/PublicApi.lean
++++ b/Lean/LynxTest/PublicApi.lean
+@@ -47,4 +47,19 @@ private theorem matchBinaryBitwise (input size : Lynx.Term) (unit : Nat) :
+   Lynx.Term.Bitstring.matchBinary_eq_bitwise input size unit
+
++-- The binary guard and an unsized binary pattern agree, including on a
++-- partial final byte. Only the ordinary public imports above are needed.
++private theorem binaryTail (input : Lynx.Term) :
++    Lynx.Term.Bitstring.matchTail input (.atom "all") 8 = true ↔
++      Erlang.erlang.«is_binary/1» input = .ok Lynx.Term.true := by
++  constructor
++  · intro matched
++    cases input <;> try contradiction
++    rw [Lynx.Term.Bitstring.matchTail_binary, beq_iff_eq] at matched
++    subst_vars
++    rfl
++  · intro accepted
++    obtain ⟨_, rfl⟩ := Erlang.erlang.«is_binary/1_eq_true».mp accepted
++    exact Lynx.Term.Bitstring.matchTail_binary _ _ _
++
+ private theorem alignedBitView (bytes : ByteArray) :
+     Lynx.Term.Bitstring.ofBits (Lynx.Term.Bitstring.toBits bytes 0) =

@@ -1,0 +1,201 @@
+diff --git a/Lean/Lynx/Runner/Command.lean b/Lean/Lynx/Runner/Command.lean
+index c2f7203..de0a371 100644
+--- a/Lean/Lynx/Runner/Command.lean
++++ b/Lean/Lynx/Runner/Command.lean
+@@ -56,4 +56,6 @@ Requests may include `export`, a path where the declarations of the request's mo
+ and their dependencies are written in Lean's export format, for checking with
+ `lake check --from-export`. It is written only when every file verifies.
++With `comparator: true`, both the challenge and solution can also supply
++`lake comparator` with its required primitives and standard axioms.
+ Verified artifacts are cached below `cache_dir/lean-VERSION-HASH`, using Lake’s compiled artifact hashes.
+ Only successful elaboration and axiom audits are cached; updates include a `cached` Boolean.
+@@ -883,4 +885,18 @@ private def layoutArtifacts (root : System.FilePath) (modules : Array Name)
+       IO.FS.writeBinFile target (← IO.FS.readBinFile file)
+
++private structure ExportRequest where
++  path : System.FilePath
++  comparator : Bool
++
++/-- Lake compares these declarations on both sides even when the laws do not
++mention them. Keep in sync with the pinned toolchain's `Lake/CLI/Check.lean`
++(`primitiveTargets`, `builtinTargets` and `standardAxioms`). -/
++private def comparatorRoots : Array Name := #[
++  ``Nat.add, ``Nat.sub, ``Nat.mul, ``Nat.pow, ``Nat.gcd, ``Nat.div, ``Nat.mod,
++  ``Nat.beq, ``Nat.ble, ``Nat.land, ``Nat.lor, ``Nat.xor, ``Nat.shiftLeft, ``Nat.shiftRight,
++  ``String.ofList, ``Char.ofNat, ``List, ``eagerReduce, ``Nat, ``String, ``String.mk, ``Char,
++  ``optParam, ``autoParam, ``semiOutParam, ``outParam,
++  ``Quot, ``Quot.mk, ``Quot.lift, ``Quot.ind, ``propext, ``Classical.choice, ``Quot.sound]
++
+ /-- Export the declarations of the given modules, with everything they depend on, using
+ the toolchain's `leanexport`. Modules are imported with their private data so the
+@@ -888,5 +904,5 @@ export includes proofs. Unsafe and partial declarations, such as compiled
+ `_unsafe_rec` helpers, cannot be used by safe ones, and meta declarations do not
+ contribute to proofs, so they are skipped. -/
+-private def exportModules (path : System.FilePath) (modules : Array Name)
++private def exportModules (exportRequest : ExportRequest) (modules : Array Name)
+     (artifacts : NameMap ImportArtifacts) (temporary : System.FilePath) : IO Unit := do
+   unsafe enableInitializersExecution
+@@ -897,4 +913,5 @@ private def exportModules (path : System.FilePath) (modules : Array Name)
+     guard !(info.isUnsafe || info.isPartial || isMarkedMeta env name)
+     pure name
++  let roots := if exportRequest.comparator then comparatorRoots else #[]
+   -- `leanexport` finds modules by name, so lay out the artifacts as a search path.
+   let root := temporary / "export"
+@@ -903,10 +920,10 @@ private def exportModules (path : System.FilePath) (modules : Array Name)
+   let output ← IO.Process.output {
+     cmd := ((← findSysroot) / "bin" / "leanexport").toString
+-    args := (modules.map toString) ++ #["--"] ++ constants.toArray.map toString
++    args := (modules.map toString) ++ #["--"] ++ (constants.toArray ++ roots).map toString
+     env := #[("LEAN_PATH", some (root.toString ++ searchPath.getD ""))]
+   }
+   unless output.exitCode == 0 do
+     throw (IO.userError s!"leanexport failed: {output.stderr}")
+-  IO.FS.writeFile path output.stdout
++  IO.FS.writeFile exportRequest.path output.stdout
+
+ /-- What debugging writes. Sources are always written; `olean` adds compiled modules. -/
+@@ -1283,5 +1300,5 @@ not import each other verify in parallel, and reports are emitted in the order o
+ files. -/
+ private def verify (files : Array Json) (options : Json) (runtime : Runtime)
+-    (cacheDirectory : System.FilePath) (export? : Option System.FilePath)
++    (cacheDirectory : System.FilePath) (export? : Option ExportRequest)
+     (debug? : Option Debug) (checkSource : Bool) (emit : Json → IO Unit) : IO Unit := do
+   IO.FS.withTempDir fun temporary => do
+@@ -1329,7 +1346,7 @@ private def verify (files : Array Json) (options : Json) (runtime : Runtime)
+       verified.artifacts.foldl (init := artifacts) fun artifacts name paths => artifacts.insert name paths
+     let artifacts := importArtifacts directories
+-    if let some path := export? then
++    if let some exportRequest := export? then
+       if exported.size == files.size then
+-        exportModules path exported artifacts temporary
++        exportModules exportRequest exported artifacts temporary
+     if let some debug := debug? then
+       if debug.always || exported.size != files.size then
+@@ -1484,8 +1501,17 @@ private def runFiles (j : Json) (cache : IO.Ref (Option Runtime)) (emit : Json
+   let (files, options) ← IO.ofExcept do
+     fields j ["command", "version", "files", "prelude_dirs", "postlude_dirs", "cache_dir", "options",
+-      "export", "debug_dir", "debug", "check_source"]
++      "export", "comparator", "debug_dir", "debug", "check_source"]
+     pure (← arr j "files", ← optionCommands j)
+   let cacheDirectory? := (str j "cache_dir").toOption.map System.FilePath.mk
+-  let export? := (str j "export").toOption.map System.FilePath.mk
++  let export? ← IO.ofExcept (ε := String) do
++    let comparator ← match field j "comparator" with
++      | .ok value => value.getBool?
++      | .error _ => pure false
++    if (field j "export").isOk then
++      pure (some { path := System.FilePath.mk (← str j "export"), comparator : ExportRequest })
++    else if comparator then
++      throw "comparator requires an export path"
++    else
++      pure none
+   let debug? ← IO.ofExcept (ε := String) do
+     let .ok dir := str j "debug_dir" | pure none
+diff --git a/lib/lynx.ex b/lib/lynx.ex
+index 2626ebc..83230ec 100644
+--- a/lib/lynx.ex
++++ b/lib/lynx.ex
+@@ -930,5 +930,9 @@ defmodule Lynx do
+       `lake check --from-export`, as described in "Independent kernel checks".
+       Exporting bypasses the verification cache, and the export is written only
+-      when every module verifies.
++      when every module verifies. Pass `{:comparator, path}` for an export that
++      also includes the kernel primitives and standard axioms `lake comparator`
++      requires on both sides. Choose the challenge and its theorem names
++      separately from the solution. Comparing an export with itself cannot
++      establish that its laws state what you intended.
+
+   And all other options from `translate/3`.
+diff --git a/lib/lynx/commands.ex b/lib/lynx/commands.ex
+index 6e2d5ac..e7f7671 100644
+--- a/lib/lynx/commands.ex
++++ b/lib/lynx/commands.ex
+@@ -63,5 +63,6 @@ defmodule Lynx.Commands do
+     * `:export` - a path where the declarations of the verified modules and their
+       dependencies are written in Lean's export format, for `lake check --from-export`.
+-      It is written only when every module verifies.
++      It is written only when every module verifies. Use `{:comparator, path}`
++      to include the extra declarations for `lake comparator`.
+
+   """
+@@ -112,5 +113,11 @@ defmodule Lynx.Commands do
+     request =
+       case Keyword.fetch(opts, :export) do
+-        {:ok, path} ->
++        {:ok, destination} ->
++          {path, request} =
++            case destination do
++              {:comparator, path} -> {path, Map.put(request, "comparator", true)}
++              path -> {path, request}
++            end
++
+           path = Path.expand(path)
+           File.mkdir_p!(Path.dirname(path))
+diff --git a/test/lynx/runner/verification_test.exs b/test/lynx/runner/verification_test.exs
+index 6e830e8..8b85e46 100644
+--- a/test/lynx/runner/verification_test.exs
++++ b/test/lynx/runner/verification_test.exs
+@@ -72,12 +72,14 @@ defmodule Lynx.Runner.VerificationTest do
+     files = [file(@literal_erl, "Elixir.Native", [definition("ensures", success()), native])]
+
+-    assert [
+-             %{
+-               status: :error,
+-               diagnostics: [%{message: "laws that trust native evaluation" <> _}]
+-             }
+-           ] = Lynx.Commands.verify!(@lean_dir, files, export: path)
+-
+-    refute File.exists?(path)
++    for destination <- [path, {:comparator, path}] do
++      assert [
++               %{
++                 status: :error,
++                 diagnostics: [%{message: "laws that trust native evaluation" <> _}]
++               }
++             ] = Lynx.Commands.verify!(@lean_dir, files, export: destination)
++
++      refute File.exists?(path)
++    end
+   end
+
+diff --git a/test/lynx_test.exs b/test/lynx_test.exs
+index 561059b..3e753ae 100644
+--- a/test/lynx_test.exs
++++ b/test/lynx_test.exs
+@@ -39,4 +39,36 @@ defmodule LynxTest do
+
+   describe "verify/3" do
++    @tag :tmp_dir
++    test "opts into exporting the kernel primitives used by Lake comparator", %{tmp_dir: dir} do
++      {:module, _, beam, _} =
++        defmodule Comparator do
++          @compile :debug_info
++
++          def holds(x), do: x === x
++        end
++
++      law = %{
++        name: {:identity, [Lynx.var(:x)]},
++        ensures: :holds,
++        proof: "simp [«holds/1», Erlang.erlang.«=:=/2»]"
++      }
++
++      path = Path.join(dir, "identity.ndjson")
++
++      assert [%{status: :ok, cached: false}, %{status: :ok, cached: false}] =
++               Lynx.verify(beam, [law], export: {:comparator, path})
++
++      # A law about equality needs neither of these declarations on its own.
++      names =
++        for line <- File.stream!(path),
++            %{"str" => %{"str" => name}} <- [JSON.decode!(line)],
++            into: MapSet.new(),
++            do: name
++
++      assert "identity/1" in names
++      assert "semiOutParam" in names
++      assert "outParam" in names
++    end
++
+     @tag :tmp_dir
+     test "verifies laws about a module compiled in memory", %{tmp_dir: tmp_dir} do
