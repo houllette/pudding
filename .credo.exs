@@ -23,6 +23,8 @@
         #
         included: [
           "lib/",
+          "priv/review/",
+          "proof/pilot/",
           "src/",
           "test/",
           "web/",

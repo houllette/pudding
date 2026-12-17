@@ -3,7 +3,7 @@ defmodule ArchivePath.ProductionQualificationTest do
 
   alias Pudding.Contracts.PathPolicy
 
-  test "ordinary consumption loads the policy and Lynx" do
+  test "the proof host opts into Lynx and loads the policy" do
     assert Application.spec(:lynx, :vsn) == ~c"0.4.0"
     assert PathPolicy.expected("a/b") === {:ok, ["a", "b"]}
   end

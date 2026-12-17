@@ -21,10 +21,7 @@ defmodule Pudding.MixProject do
       ],
       test_ignore_filters: [~r{(?:^|/)test/fixtures/}],
       aliases: aliases(),
-      description:
-        "Security verification for Elixir: discover security properties, find " <>
-          "counterexamples, and generate independently checked proofs tied to the " <>
-          "actual implementation.",
+      description: "Review security claims and replay evidence from direct Lynx proofs.",
       package: package(),
       name: "Pudding",
       source_url: @source_url,
@@ -40,7 +37,7 @@ defmodule Pudding.MixProject do
   # Run "mix help compile.app" to learn about applications.
   def application do
     [
-      extra_applications: [:logger]
+      extra_applications: [:logger, :crypto]
     ]
   end
 
@@ -55,7 +52,7 @@ defmodule Pudding.MixProject do
       links: %{"GitHub" => @source_url},
       # Explicit, because Hex's default includes priv/, where the Dialyzer PLT
       # lives. .gitignore doesn't apply to packages.
-      files: ~w(lib .formatter.exs mix.exs README.md LICENSE)
+      files: ~w(lib priv/review .formatter.exs mix.exs README.md LICENSE)
     ]
   end
 
@@ -72,7 +69,7 @@ defmodule Pudding.MixProject do
     [
       {:tidewave, "~> 0.8", only: :dev},
       {:bandit, "~> 1.0", only: :dev},
-      {:lynx, "~> 0.4.0"},
+      {:lynx, "~> 0.4.0", only: [:dev, :test], runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
@@ -100,8 +97,9 @@ defmodule Pudding.MixProject do
         "xref graph --label compile-connected --fail-above 0",
         "docs --warnings-as-errors",
         "test --warnings-as-errors",
-        # Exercise the runtime dependency in an ordinary production consumer.
-        "cmd --cd test/fixtures/projects/archive_path env MIX_ENV=prod mix do deps.get + compile --warnings-as-errors + run qualification.exs"
+        "cmd --cd test/fixtures/projects/policy_only env MIX_ENV=prod mix do compile --warnings-as-errors + run --no-compile check.exs",
+        # The proof fixture opts into Lynx separately.
+        "cmd --cd test/fixtures/projects/archive_path env MIX_ENV=prod mix do deps.get --check-locked + compile --warnings-as-errors + run qualification.exs"
       ]
     ]
   end

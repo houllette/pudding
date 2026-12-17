@@ -1,6 +1,7 @@
 # Ordinary archive-path consumer
 
-A standalone Mix project depending on Pudding by path and pinned Lynx transitively.
+A standalone Mix project depending on Pudding by path and Lynx explicitly.
+The [policy-only fixture](../policy_only/mix.exs) exercises a production host without Lynx.
 Both implementations remain ordinary Elixir/BEAM code. `ArchivePath.Fixed` scans
 raw bytes incrementally; `ArchivePath.Vulnerable` intentionally rejects `../` but
 accepts `..`. This is a **synthetic defect**, not an OTP ZIP advisory reproduction.
@@ -17,7 +18,7 @@ are intentionally wrong, retained to test contract strength.
 From this directory, with the repository's pinned toolchain:
 
 ```sh
-MIX_ENV=prod mix deps.get
+MIX_ENV=prod mix deps.get --check-locked
 MIX_ENV=prod mix compile --warnings-as-errors
 MIX_ENV=prod mix run qualification.exs
 ```

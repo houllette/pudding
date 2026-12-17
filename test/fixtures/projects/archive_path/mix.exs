@@ -6,7 +6,7 @@ defmodule ArchivePath.MixProject do
       app: :archive_path,
       version: "0.1.0",
       elixir: "~> 1.20",
-      deps: [{:pudding, path: "../../../.."}]
+      deps: [{:pudding, path: "../../../.."}, {:lynx, "~> 0.4.0"}]
     ]
   end
 

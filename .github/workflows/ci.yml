@@ -87,7 +87,7 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
-        run: mix deps.get
+        run: mix deps.get --check-locked
 
       - name: Check for unused dependencies
         run: mix deps.unlock --check-unused
@@ -121,12 +121,20 @@ jobs:
       - name: Run tests
         run: mix test --warnings-as-errors
 
+      - name: Check the production policy consumer without Lynx
+        working-directory: test/fixtures/projects/policy_only
+        env:
+          MIX_ENV: prod
+        run: |
+          mix compile --warnings-as-errors
+          mix run --no-compile check.exs
+
       - name: Qualify ordinary archive-path consumer (not a universal proof)
         working-directory: test/fixtures/projects/archive_path
         env:
           MIX_ENV: prod
         run: |
-          mix deps.get
+          mix deps.get --check-locked
           mix compile --warnings-as-errors
           mix run qualification.exs
 
@@ -138,6 +146,22 @@ jobs:
         run: |
           mkdir "$VALIDATOR_OUTPUT"
           mix run --no-compile proof_qualification_test.exs
+
+      # Source and pins in a PR are both editable. These steps test the
+      # examples and failure handling only. They cannot authorize evidence.
+      - name: Compare direct Lynx and Pudding and exercise negative controls
+        timeout-minutes: 25
+        env:
+          MIX_ENV: dev
+          LEAN_NUM_THREADS: "2"
+          LYNX_JOBS: "2"
+        run: |
+          mix deps.get --check-locked
+          mix compile --warnings-as-errors
+          curl --fail --location --retry 2 https://repo.hex.pm/tarballs/absinthe-1.14.2.tar \
+            -o "$RUNNER_TEMP/absinthe.tar"
+          elixir proof/pilot/run.exs "$RUNNER_TEMP/review" "$RUNNER_TEMP/absinthe.tar"
+          elixir proof/pilot/controls.exs "$RUNNER_TEMP/review" "$RUNNER_TEMP/controls"
 
       # Multi-node tests are tagged :distributed and excluded from `mix test`
       # because spawning peer nodes is slow. Run them here so they can't rot.
@@ -184,7 +208,7 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
-        run: mix deps.get
+        run: mix deps.get --check-locked
 
       - name: Audit for retired packages
         run: mix hex.audit
@@ -245,7 +269,7 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
 
       - name: Install dependencies
-        run: mix deps.get
+        run: mix deps.get --check-locked
 
       - name: Dialyzer
         run: mix dialyzer --format github
