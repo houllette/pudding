@@ -162,6 +162,8 @@ jobs:
             -o "$RUNNER_TEMP/absinthe.tar"
           elixir proof/pilot/run.exs "$RUNNER_TEMP/review" "$RUNNER_TEMP/absinthe.tar"
           elixir proof/pilot/controls.exs "$RUNNER_TEMP/review" "$RUNNER_TEMP/controls"
+          elixir -pa _build/dev/lib/lynx/ebin proof/pilot/absinthe/depth.exs \
+            "$RUNNER_TEMP/review" "$RUNNER_TEMP/depth"
 
       # Multi-node tests are tagged :distributed and excluded from `mix test`
       # because spawning peer nodes is slow. Run them here so they can't rot.
