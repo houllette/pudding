@@ -1,6 +1,6 @@
-# Draft for josevalim/lynx · Two lemmas for byte scanners
+# Two lemmas for byte scanners
 
-**Proof API request, with a [tested patch](binary-lemmas.patch).** Prepared locally on 17 December 2026. No report or PR has been submitted. The patch is for an independent checkout of [Lynx at 1a12566](https://github.com/josevalim/lynx/tree/1a12566b4b4ba9441326123e22e107829ea54687). The released Pudding examples neither apply nor import it.
+[Lynx PR #94](https://github.com/josevalim/lynx/pull/94) was submitted for review on 17 December 2026. Applying the [tested patch](binary-lemmas.patch) to [Lynx at 1a12566](https://github.com/josevalim/lynx/tree/1a12566b4b4ba9441326123e22e107829ea54687) reproduces the source tree at [db039c0](https://github.com/josevalim/lynx/commit/db039c014ff830bbfe4d313ba81185a4a90daee4). The Pudding examples use unmodified Lynx 0.4.0.
 
 ## Why this belongs in Lynx
 
@@ -8,7 +8,7 @@ Across five scanner proofs I keep proving two facts. First, when the translated 
 
 Lynx already exposes [`matchTail_bits`, `matchInteger_byte` and `binarySegment_aligned`](https://github.com/josevalim/lynx/blob/1a12566b4b4ba9441326123e22e107829ea54687/Lean/Lynx/Term/Bitstring/Matching.lean). The first covers unit one, the second reads one byte and the last constructs a segment. The [binary guard equations](https://github.com/josevalim/lynx/blob/1a12566b4b4ba9441326123e22e107829ea54687/Lean/Lynx/Modules/Erlang/erlang/Guards.lean) simplify a known constructor. A caller with an arbitrary accepted term still needs to recover the byte list. These two files matched the sources in Hex 0.4.0 exactly.
 
-The [issue search](https://github.com/josevalim/lynx/issues?q=is%3Aissue+%22matchTail%22) and [PR search](https://github.com/josevalim/lynx/pulls?q=is%3Apr+%22matchTail%22) included `matchTail`, `is_binary/1`, byte alignment and binary lemmas. I found related work on [packed splits](https://github.com/josevalim/lynx/pull/37) and [little-endian fields](https://github.com/josevalim/lynx/pull/38). I did not find an existing proposal for these statements. Recheck before filing.
+Related work covers [packed splits](https://github.com/josevalim/lynx/pull/37) and [little-endian fields](https://github.com/josevalim/lynx/pull/38).
 
 ## Smallest change
 
@@ -42,7 +42,7 @@ git apply "$patch_file"
 MIX_ENV=test mix test --warnings-as-errors
 ```
 
-The patched Lean builds and tests passed, including the public interface and axiom checks. The Elixir suite passed 216 checks, comprising six laws and 210 tests. The proposed lemmas use only `propext`, `Quot.sound` and `Classical.choice`. I can prepare a PR if these signatures fit the intended API.
+The patched Lean builds and tests passed, including the public interface and axiom checks. The Elixir suite passed 216 checks, comprising six laws and 210 tests. The proposed lemmas use only `propext`, `Quot.sound` and `Classical.choice`.
 
 ## Consumer experiment
 

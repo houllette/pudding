@@ -1,10 +1,8 @@
-# Draft for josevalim/lynx
+# Comparing Lynx proof exports with Lake
 
-**Proof export feature request with a [tested patch](comparator-exports.patch)**
+[Lynx issue #95](https://github.com/josevalim/lynx/issues/95) opened the design discussion on 17 December 2026. The [experimental patch](comparator-exports.patch) demonstrates an opt-in export. The issue asks whether Lynx or the Lean toolchain should supply the extra declarations.
 
-Prepared 17 December 2026. This proposal and the separate [binary lemma proposal](binary-lemmas.md) are local drafts. Both patches target [Lynx 1a12566](https://github.com/josevalim/lynx/tree/1a12566b4b4ba9441326123e22e107829ea54687) in separate development checkouts. The patch context comes from that project under its [Apache 2.0 license](LICENSE.lynx). No upstream issue or PR was posted.
-
-A search of [issues](https://github.com/josevalim/lynx/issues?q=is%3Aissue+comparator) and [pull requests](https://github.com/josevalim/lynx/pulls?q=is%3Apr+comparator) for `comparator`, `semiOutParam` and `leanexport` did not turn up an existing request for this option. Recheck before posting.
+This patch and the separate [binary lemma contribution](binary-lemmas.md) target [Lynx 1a12566](https://github.com/josevalim/lynx/tree/1a12566b4b4ba9441326123e22e107829ea54687) in separate development checkouts. The patch context comes from that project under its [Apache 2.0 license](LICENSE.lynx).
 
 ## Intended use
 
@@ -12,7 +10,7 @@ A maintainer wants to compare a trusted statement with a separately produced pro
 
 ## Minimal reproduction
 
-[comparator.exs](comparator.exs) uses public `Lynx.verify/3` and a single law about `x === x`. It does not load Pudding or any application under test. From a project with the locked [Lynx 0.4.0](https://hex.pm/packages/lynx/0.4.0) dependency compiled in dev, run the first three commands. Use the same output files on a Linux host with bubblewrap and the matching Lean toolchain for the last two commands. If submitting this report, attach the script and adjust its path accordingly.
+[comparator.exs](comparator.exs) uses public `Lynx.verify/3` and a single law about `x === x`. It does not load Pudding or any application under test. From a project with the locked [Lynx 0.4.0](https://hex.pm/packages/lynx/0.4.0) dependency compiled in dev, run the first three commands. Use the same output files on a Linux host with bubblewrap and the matching Lean toolchain for the last two commands.
 
 ```sh
 export LEAN_NUM_THREADS=2 LYNX_JOBS=2
@@ -76,4 +74,4 @@ I also checked the [three laws for Absinthe 1.14.2](../absinthe/plan.json). The 
 
 Only the generated law source differed between arms. The repeated original and alternative both passed the comparator with all six kernels. Ordinary checking accepted the circular statement. Comparison rejected it at `Elixir.Pilot.Prefix._laws.«converted/1»`. See the [recorded checks](../evidence/2026-12-17/upstream.txt).
 
-I can turn this proposal into a PR if the opt-in API is welcome. No released backend was patched. The shipped pilot still compares freshly elaborated types and reproduces the export before ordinary replay. Independent challenge matching on stock Lynx exports remains blocked. The extension would still require a separately trusted challenge and configuration, pinned toolchain, review of relevant definitions and fresh requalification.
+The issue offers a follow-up PR if the maintainers prefer an opt-in Lynx API. No released backend was patched. The shipped pilot still compares freshly elaborated types and reproduces the export before ordinary replay. Independent challenge matching on stock Lynx exports remains blocked. The extension would still require a separately trusted challenge and configuration, pinned toolchain, review of relevant definitions and fresh requalification.
