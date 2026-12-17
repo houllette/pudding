@@ -95,12 +95,12 @@ end
 
 defmodule ArchivePath.AdmittedLaws do
   @moduledoc "Forbidden transitive-axiom control, never a valid proof."
-  def admitted_ensures, do: false
+  def admitted_ensures(_input), do: false
 
   def laws do
     [
       %{
-        name: {:admitted, []},
+        name: {:admitted, [Lynx.var(:input)]},
         ensures: :admitted_ensures,
         proof: """
         have false_helper : False := by sorry

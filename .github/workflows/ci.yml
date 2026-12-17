@@ -129,6 +129,18 @@ jobs:
           mix compile --warnings-as-errors
           mix run --no-compile check.exs
 
+      # Root tests exclude nested projects. Exercise the actual production
+      # host so a removed library API cannot leave its qualification stale.
+      - name: Check the foundation consumer and its proof controls
+        working-directory: test/fixtures/projects/foundation
+        env:
+          MIX_ENV: prod
+          FOUNDATION_OUTPUT: ${{ runner.temp }}/foundation-proof
+        run: |
+          mix deps.get --check-locked
+          mix compile --warnings-as-errors
+          mix run --no-compile test/qualification_test.exs
+
       - name: Qualify ordinary archive-path consumer (not a universal proof)
         working-directory: test/fixtures/projects/archive_path
         env:

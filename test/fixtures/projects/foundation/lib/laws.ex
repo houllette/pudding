@@ -25,10 +25,10 @@ end
 defmodule Foundation.AdmittedLaws do
   @moduledoc "Forbidden axiom control."
 
-  def admitted_ensures, do: false
+  def admitted_ensures(_input), do: false
 
   def laws do
-    [%{name: {:admitted, []}, ensures: :admitted_ensures, proof: "sorry"}]
+    [%{name: {:admitted, [Lynx.var(:input)]}, ensures: :admitted_ensures, proof: "sorry"}]
   end
 end
 

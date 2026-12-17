@@ -111,10 +111,10 @@ defmodule ArchivePath.ProofQualification do
   test "admitted transitive helper cannot export a false claim" do
     {reports, _output, export} = verify(ArchivePath.AdmittedLaws, "admitted")
 
-    assert Enum.any?(reports, fn r ->
-             r.status == :error and Enum.any?(r.diagnostics, &(&1.message =~ "sorryAx"))
-           end)
+    assert [%{module: "Elixir.ArchivePath.AdmittedLaws._laws", diagnostics: diagnostics}] =
+             Enum.filter(reports, &(&1.status == :error))
 
+    assert Enum.any?(diagnostics, &(&1.severity == :error and &1.message =~ "sorryAx"))
     refute complete?(reports)
     refute File.exists?(export)
   end

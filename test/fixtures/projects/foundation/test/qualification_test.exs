@@ -3,11 +3,14 @@ ExUnit.start(autorun: false)
 defmodule Foundation.Qualification do
   use ExUnit.Case, async: true
 
+  alias Pudding.Contracts.PathPolicy
+
   @output System.fetch_env!("FOUNDATION_OUTPUT")
 
   test "ordinary production consumer loads Pudding and Lynx" do
     assert Mix.env() == :prod
-    assert Pudding.hello() == :world
+    assert PathPolicy.expected("a/b") == {:ok, ["a", "b"]}
+    assert PathPolicy.expected("a//b") == {:error, :invalid_path}
     assert Application.spec(:lynx, :vsn) == ~c"0.4.0"
   end
 
@@ -57,11 +60,10 @@ defmodule Foundation.Qualification do
       inspect(reports, pretty: true, limit: :infinity)
     )
 
-    assert Enum.any?(reports, fn report ->
-             report.status == :error and
-               Enum.any?(report.diagnostics, &(&1.message =~ "sorryAx"))
-           end)
+    assert [%{module: "Elixir.Foundation.AdmittedLaws._laws", diagnostics: diagnostics}] =
+             Enum.filter(reports, &(&1.status == :error))
 
+    assert Enum.any?(diagnostics, &(&1.severity == :error and &1.message =~ "sorryAx"))
     refute File.exists?(export)
   end
 
