@@ -38,6 +38,7 @@ defmodule Pilot.Run do
 
     script(["-pa", ebin, "proof/pilot/visits.exs", out], out, "visits")
     script(["-pa", ebin, "proof/pilot/absinthe/directives.exs", study], out, "directives")
+    script(["-pa", ebin, "proof/pilot/absinthe/regressions.exs", study], out, "regressions")
     diagnostic(out, ebin, independent)
     File.write!(Path.join(out, "summary.json"), :json.format(cases))
   end

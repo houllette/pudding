@@ -35,13 +35,27 @@ args =
 
 {_, 0} = System.cmd("elixirc", args, into: IO.stream())
 
+modules = [
+  Absinthe.Utils,
+  Absinthe.Adapter.LanguageConventions,
+  Absinthe.Blueprint.Input,
+  Absinthe.Blueprint.Input.Integer,
+  Absinthe.Phase.Document.Validation.RepeatableDirectives,
+  Absinthe.Phase.Document.Validation.NoFragmentCycles,
+  Absinthe.Phase.Document.Validation.UniqueOperationNames,
+  Absinthe.Phase.Document.Validation.Result,
+  Absinthe.Phase.Schema,
+  Absinthe.Phase.Document.Arguments.Parse,
+  Absinthe.Phase.Document.Variables.Coerce,
+  Absinthe.Resolution.Projector
+]
+
 inputs =
-  for file <- ~w(lib/absinthe/utils.ex lib/absinthe/adapter/language_conventions.ex
-    lib/absinthe/blueprint/input.ex lib/absinthe/blueprint/input/integer.ex
-    lib/absinthe/phase/document/validation/repeatable_directives.ex
-    ebin/Elixir.Absinthe.Utils.beam ebin/Elixir.Absinthe.Adapter.LanguageConventions.beam
-    ebin/Elixir.Absinthe.Phase.Document.Validation.RepeatableDirectives.beam
-    ebin/Elixir.Absinthe.Blueprint.Input.beam ebin/Elixir.Absinthe.Blueprint.Input.Integer.beam),
+  for module <- modules,
+      file <- [
+        "lib/" <> Macro.underscore(module) <> ".ex",
+        "ebin/" <> Atom.to_string(module) <> ".beam"
+      ],
       into: %{},
       do: {file, hash.(File.read!(file))}
 
