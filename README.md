@@ -36,7 +36,8 @@ trusted product evidence checking remains Phase 06. Phases 04–13 are not start
 ## Development
 
 Erlang and Elixir versions are pinned in [`.tool-versions`](https://github.com/houllette/pudding/blob/main/.tool-versions);
-install them with `mise install` (or `asdf install`).
+install them with `mise install` (or `asdf install`). Put the Lean and Lake
+toolchain in [`lean-toolchain`](https://github.com/houllette/pudding/blob/main/lean-toolchain) on `PATH` before compiling Lynx.
 
 ```sh
 mix deps.get

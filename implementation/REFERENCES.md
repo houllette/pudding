@@ -8,6 +8,11 @@ External research is context, not local validation or a dependency decision.
 
 ## Lynx: primary implementation map
 
+The current [Lynx Hex release](https://hex.pm/packages/lynx/0.4.0) exposes
+`Lynx.verify/3` for verification and directory-based postludes. Check `mix.lock`
+and `lean-toolchain` for the current pins. The source map below records the
+historical phase baseline.
+
 Repository: [josevalim/lynx](https://github.com/josevalim/lynx), baseline
 `99a6db764c154207cf3b28c35409d9b56c463357`. Paths below refer to that revision;
 re-audit coupling on any upgrade. Its `lean-toolchain` selects

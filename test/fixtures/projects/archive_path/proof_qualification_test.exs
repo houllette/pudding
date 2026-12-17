@@ -17,38 +17,38 @@ defmodule ArchivePath.ProofQualification do
     assert complete?(reports)
     assert File.stat!(export).size > 0
 
-    statements = File.read!(Path.join(output, "Elixir/ArchivePath/Laws/laws.lean"))
+    statements = File.read!(Path.join(output, "Elixir/ArchivePath/Laws/_laws.lean"))
 
     for name <- ["binary_contract", "nonbinary_wrapper"] do
       assert statements =~ """
-             theorem «#{name}/1» (input : Lynx.Term)
-                 (requires : «#{name}:requires/1» input = Except.ok Lynx.Term.true) :
-                 «#{name}:ensures/1» input = Except.ok Lynx.Term.true := by
+             theorem «#{name}/1» (input : Lynx.Term) (canonical_input : Lynx.Term.Canonical input)
+                 (requires : «#{name}_requires/1» input = Except.ok Lynx.Term.true) :
+                 «#{name}_ensures/1» input = Except.ok Lynx.Term.true := by
              """
     end
 
     definitions = File.read!(Path.join(output, "Elixir/ArchivePath/Laws.lean"))
 
     assert definitions =~ """
-           def «binary_contract:requires/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term :=
+           def «binary_contract_requires/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term :=
              Erlang.erlang.«is_binary/1» _0
            """
 
     assert definitions =~ """
-           def «binary_contract:ensures/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term := do
+           def «binary_contract_ensures/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term := do
              let _2 ← Elixir.ArchivePath.Fixed.«validate/1» _0
              let _1 ← Elixir.Pudding.Contracts.PathPolicy.«expected/1» _0
              Erlang.erlang.«=:=/2» _2 _1
            """
 
     assert definitions =~ """
-           def «nonbinary_wrapper:requires/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term := do
+           def «nonbinary_wrapper_requires/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term := do
              let _1 ← Erlang.erlang.«is_binary/1» _0
              Erlang.erlang.«not/1» _1
            """
 
     assert definitions =~ """
-           def «nonbinary_wrapper:ensures/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term := do
+           def «nonbinary_wrapper_ensures/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term := do
              let _1 ← Elixir.ArchivePath.Fixed.«validate/1» _0
              Erlang.erlang.«=:=/2» _1 (Lynx.Term.tuple #[Lynx.Term.atom "error", Lynx.Term.atom "not_binary"])
            """
@@ -103,7 +103,7 @@ defmodule ArchivePath.ProofQualification do
     assert source =~ "PathPolicy.«expected/1»"
 
     refute source =~ """
-           def «binary_contract:requires/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term :=
+           def «binary_contract_requires/1» (_0 : Lynx.Term) : Except Lynx.Exception Lynx.Term :=
              Erlang.erlang.«is_binary/1» _0
            """
   end
@@ -130,18 +130,18 @@ defmodule ArchivePath.ProofQualification do
     export = Path.join(output, "proof.ndjson")
     refute File.exists?(export)
 
-    postludes =
+    postlude =
       if opts[:postlude],
-        do: [Lynx.Lean.from_file!(Path.join(@root, "proof/validator/lemmas.lean"))],
+        do: [Path.join(@root, "proof/validator/postlude")],
         else: []
 
     reports =
-      Lynx.Laws.verify([module],
+      Lynx.verify(module, module.laws(),
         cache: false,
         export: export,
         debug: :lean,
         debug_dir: output,
-        postludes: postludes,
+        postlude: postlude,
         options: [maxRecDepth: 4096, maxHeartbeats: 2_000_000]
       )
 

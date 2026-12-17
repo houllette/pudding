@@ -92,8 +92,8 @@ immutable per-build bundles; cross-build reuse begins only in phase 12.
 
 Every implementation handoff runs `mix precommit`, plus its explicit formal,
 independent-checker, isolation, and consumer checks. Mix checks do not imply
-independent proof checking. Test library use outside Pudding's own test environment;
-`reach` is test-only. Do not silently change `.tool-versions` to match the host.
+independent proof checking. Test library use outside Pudding's own test environment.
+Do not silently change `.tool-versions` to match the host.
 
 This roadmap selects Lynx as the backend direction. It does not install a
 dependency, accept a security contract, authorize a semantic/checker-policy

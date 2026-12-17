@@ -23,7 +23,7 @@ MIX_ENV=prod mix run qualification.exs
 ```
 
 Qualification asserts eight ExUnit tests, including finite boundary/differential
-checks, executable law assertions, exact law inventory and no Reach at runtime.
+checks, executable law assertions, exact law inventory and the published Lynx package in production.
 It exits nonzero on failures. `mix test --warnings-as-errors` is also supported;
 root test discovery deliberately does not load this standalone project's tests.
 Root `mix precommit` and CI run production qualification explicitly.

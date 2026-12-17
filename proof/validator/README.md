@@ -8,7 +8,9 @@ evidence checker, autonomous repair, or product `proved` receipt. Read the
 
 ## Proof and exact domain
 
-`lemmas.lean` is passed through public `Lynx.Laws.verify/2`'s `postludes` option.
+`postlude/ArchivePathProof.lean` is loaded through `Lynx.verify/3`'s `postlude`
+option. The generated laws include Lynx 0.4.0's canonical-input hypotheses.
+The postlude proves both obligations without using those hypotheses.
 Lynx translates the compiled implementation, reference and laws, then checks this
 postlude and the two law proofs. No generated program body is edited or replaced.
 Only `ArchivePathProof.binary_contract` and `nonbinary_wrapper` are public;
@@ -70,7 +72,7 @@ Expected: **11 passes** (eight ordinary consumer tests and three proof/control
 tests), exact two-law inventory, fresh full export in `fixed/proof.ndjson`, no
 exports for rejected controls. This is not independent qualification.
 
-For the clean offline Linux ARM64 qualification, bootstrap the unchanged Phase 01
+For the clean offline Linux ARM64 qualification, bootstrap the Lean 4.36.0
 image using [foundation instructions](../../docs/verification/foundation.md),
 then from root:
 
@@ -78,16 +80,16 @@ then from root:
 sh proof/validator/run.sh "$PWD/tmp/validator-linux-new"
 ```
 
-The output directory **must not exist**. The launcher allowlists sources, carries
-the pinned Lynx Git source, and does not mount host dependency/build caches. It
+The output directory **must not exist**. The launcher allowlists sources, uses
+the checksum-pinned Lynx Hex package from the image cache, and does not mount host dependency/build caches. It
 runs nonroot, read-only, networkless with 6 GiB memory, four CPUs, 256 PIDs,
 4 GiB scratch, 1 GiB temporary storage, and 1,800-second outer timeout. It probes
 these boundaries and the real nested `bwrap` mechanism used by `lake check`.
 See versioned scripts for every flag; the enclosing Linux VM is trusted.
 
-The consumer builds under `MIX_ENV=prod` without dependency fetching. Both laws
+The consumer builds under `MIX_ENV=prod` with offline dependency resolution. Both laws
 must freshly verify; exact generated requires/ensures are checked. The complete
-export is checked with `lake --dir deps/lynx/Lean check --paranoid --from-export`:
+export is checked with `lake check --paranoid --from-export`:
 Lean paranoid, lean4lean, nanoda, con-leche, con-ron and Lean default must all
 accept, with only `propext`, `Quot.sound`, `Classical.choice`. Malformed JSON and a
 syntactically valid tampered binary-theorem proof must be rejected with real

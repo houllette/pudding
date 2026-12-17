@@ -1,28 +1,54 @@
 defmodule Foundation.Laws do
-  @moduledoc "Universal tuple-swap involution; not a security contract."
-  use Lynx.Laws
+  @moduledoc "Universal tuple-swap involution."
 
-  law(involution(left, right),
-    expects: Foundation.Pair.swap(Foundation.Pair.swap({left, right})) === {left, right},
-    proof: ~LEAN"""
-    simp [«involution:ensures/2», Foundation.Pair.«swap/1», Erlang.erlang.«=:=/2»]
-    """
-  )
+  def involution(left, right) do
+    unless involution_ensures(left, right), do: raise("expects returned false")
+    true
+  end
+
+  def involution_ensures(left, right),
+    do: Foundation.Pair.swap(Foundation.Pair.swap({left, right})) === {left, right}
+
+  def laws do
+    [
+      %{
+        name: {:involution, [Lynx.var(:left), Lynx.var(:right)]},
+        ensures: :involution_ensures,
+        proof: """
+        simp [«involution_ensures/2», Foundation.Pair.«swap/1», Erlang.erlang.«=:=/2»]
+        """
+      }
+    ]
+  end
 end
 
 defmodule Foundation.AdmittedLaws do
-  @moduledoc "Forbidden axiom control: an admitted proof must not verify."
-  use Lynx.Laws
+  @moduledoc "Forbidden axiom control."
 
-  law(admitted, expects: false, proof: ~LEAN"sorry")
+  def admitted_ensures, do: false
+
+  def laws do
+    [%{name: {:admitted, []}, ensures: :admitted_ensures, proof: "sorry"}]
+  end
 end
 
 defmodule Foundation.FalseLaws do
-  @moduledoc "Deliberately false control: one swap does not preserve every pair."
-  use Lynx.Laws
+  @moduledoc "Deliberately false control for a single tuple swap."
 
-  law(unchanged(left, right),
-    expects: Foundation.Pair.swap({left, right}) === {left, right},
-    proof: ~LEAN"rfl"
-  )
+  def unchanged(left, right) do
+    unless unchanged_ensures(left, right), do: raise("expects returned false")
+    true
+  end
+
+  def unchanged_ensures(left, right), do: Foundation.Pair.swap({left, right}) === {left, right}
+
+  def laws do
+    [
+      %{
+        name: {:unchanged, [Lynx.var(:left), Lynx.var(:right)]},
+        ensures: :unchanged_ensures,
+        proof: "rfl"
+      }
+    ]
+  end
 end

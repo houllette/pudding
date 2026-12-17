@@ -116,15 +116,15 @@ defmodule ArchivePath.ContractTest do
   end
 
   test "required law inventory has exactly the full binary and separate wrapper predicates" do
-    laws = Laws.__info__(:attributes) |> Keyword.get_values(:law) |> List.flatten()
+    laws = Laws.laws()
 
     assert Enum.map(laws, & &1.name) |> Enum.sort() ==
-             [{:binary_contract, [:input]}, {:nonbinary_wrapper, [:input]}]
+             [{:binary_contract, [Lynx.var(:input)]}, {:nonbinary_wrapper, [Lynx.var(:input)]}]
 
     assert Enum.map(laws, & &1.requires) |> Enum.sort() ==
-             [:"binary_contract:requires", :"nonbinary_wrapper:requires"]
+             [:binary_contract_requires, :nonbinary_wrapper_requires]
 
     assert Enum.map(laws, & &1.ensures) |> Enum.sort() ==
-             [:"binary_contract:ensures", :"nonbinary_wrapper:ensures"]
+             [:binary_contract_ensures, :nonbinary_wrapper_ensures]
   end
 end

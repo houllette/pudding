@@ -7,38 +7,27 @@ identities live in [the handoff](../../implementation/01-lynx-foundation/HANDOFF
 
 ## Rebuild and replay
 
-Use the Elixir/OTP versions in `.tool-versions` (locally `mise exec -- mix …`),
-Git, curl, and a Docker-compatible Linux engine with nested unprivileged user
-namespaces and cgroup limits. The tested host uses a rootful Podman Linux VM
-on macOS ARM64. **Do not run this on a shared privileged production host.**
-The VM/engine/kernel and trusted launcher are part of the containment boundary.
+Use the Elixir/OTP versions in `.tool-versions`, Git, curl, and a Linux ARM64
+container engine with nested user namespaces and cgroup limits. The container
+engine and its Linux VM are part of the containment boundary.
 
 ```sh
-mise exec -- mix deps.get
-# Network-enabled bootstrap; downloads are checksum checked in the Dockerfile.
+mkdir -p tmp
 sh proof/foundation/bootstrap.sh "$PWD/tmp/foundation-bootstrap"
-# Must be a NEW directory on a filesystem shared with the container engine.
 sh proof/foundation/run.sh "$PWD/tmp/foundation-run"
 ```
 
-`bootstrap.sh` needs its parent directory to exist (`mkdir -p tmp`). The image
-contains Lean, the exact BEAM pins, OS tooling and a source-built Hex manager.
-Hex's published 2.7.0 archive contains BEAM code rejected by OTP 29; the recipe
-builds the unchanged release source with OTP 29 instead. Hex is required to
-parse Pudding's Hex dependencies even though its development/test dependencies
-are excluded from the production consumer. No Hex package is fetched at run time.
+Both commands need fresh output directories. The bootstrap verifies the Lean and
+Hex archives, then fetches and verifies the published Lynx package in a dedicated
+Hex cache. The offline launcher supplies allowlisted source, starts without a
+network connection, and checks the production consumer lock against that cache.
 
-The launcher copies only allowlisted project source and a committed Lynx Git
-bundle. It does not copy host `_build`, the mutable installed dependency tree,
-`.git`, credentials, or environment variables. Inside fresh tmpfs scratch, the
-ordinary consumer depends on Pudding by path; Lynx is selected transitively by
-the consumer lock, with real Git metadata and ordinary Mix lock checks. No
-`--no-deps-check`, sibling checkout, dependency patch, or hand-edited translation
-is used. First compilation builds the Lynx Lean library/runner from source.
-After the offline clone, its origin URL is restored to the declared upstream
-URL because Mix correctly compares origin as well as revision; no fetch occurs.
+The current runner uses the published Lynx 0.4.0 package and Lean 4.36.0. The
+phase 01 results and pins below describe the retained historical run. The
+published backend requires fresh proof checks and separate evidence for its own
+build and toolchain.
 
-The output includes the input archive/bundle, exact scripts/Dockerfile, image
+The output includes the input archive, exact scripts/Dockerfile, image
 identity, package inventory, source/BEAM/binary/export digests, generated Lean,
 Lynx reports, independent-checker log and exit status. Hashes bind the observed
 run, not an unavailable hypothetical reproducible BEAM build. Source paths,
@@ -53,7 +42,7 @@ dependency tests) for relative, `./`, and absolute path spellings.
 The checker command inside the offline container is:
 
 ```sh
-lake --dir deps/lynx/Lean check --paranoid --from-export /out/true/proof.ndjson
+lake --dir test/fixtures/projects/foundation/deps/lynx/Lean check --paranoid --from-export /out/true/proof.ndjson
 ```
 
 There is **no sandbox opt-out**. `--from-export` skips dependency resolution and
@@ -62,7 +51,7 @@ bundled/default checker outcomes must succeed, followed by Lake's axiom audit.
 An exit code alone does not establish correct statement binding. The fixture
 also checks the required theorem inventory and generated statement.
 
-## Pinned inputs and packaging
+## Historical phase 01 inputs and packaging
 
 | Input | Identity / source |
 | --- | --- |
@@ -82,13 +71,11 @@ corresponding **x86_64** Lean archive, SHA256
 `7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d`, solely
 for build/lint/type checking; CI on that platform is not this ARM64 evidence.
 
-Current distribution strategy is **Git/path dependency only**. `mix hex.build`
+Phase 01 used Git and path dependencies. `mix hex.build`
 rejects the runtime Git Lynx dependency because Hex packages can depend only on
 Hex packages. This expected packaging restriction is not suppressed or called a
-package pass. A later Hex release requires an approved published/pinned backend
-strategy and fresh ordinary package qualification (phase 13); do not mark Lynx
-`only: :test` to evade it. `reach` remains strictly test-only and the production
-fixture asserts it cannot be loaded. No runtime code was added to `lib/`.
+package pass. Current `mix hex.build` can resolve the published Lynx dependency. Phase 13
+tracks standalone package qualification.
 
 ## Claims and controls
 

@@ -5,11 +5,10 @@ defmodule Foundation.Qualification do
 
   @output System.fetch_env!("FOUNDATION_OUTPUT")
 
-  test "ordinary production consumer has no test-only Reach dependency" do
+  test "ordinary production consumer loads Pudding and Lynx" do
     assert Mix.env() == :prod
-    assert :code.which(Reach) == :non_existing
     assert Pudding.hello() == :world
-    assert Application.spec(:lynx, :vsn) == ~c"0.1.0"
+    assert Application.spec(:lynx, :vsn) == ~c"0.4.0"
   end
 
   test "fresh true law verifies and exports exactly the required obligation" do
@@ -19,7 +18,7 @@ defmodule Foundation.Qualification do
     refute File.exists?(export)
 
     reports =
-      Lynx.Laws.verify([Foundation.Laws],
+      Lynx.verify(Foundation.Laws, Foundation.Laws.laws(),
         export: export,
         debug: :lean,
         debug_dir: output
@@ -34,11 +33,12 @@ defmodule Foundation.Qualification do
     assert Enum.all?(reports, &(&1.status == :ok and &1.cached == false))
     assert Enum.flat_map(reports, & &1.theorems) |> Enum.map(& &1.name) == ["involution/2"]
     assert File.stat!(export).size > 0
-    statement = File.read!(Path.join(output, "Elixir/Foundation/Laws/laws.lean"))
+    statement = File.read!(Path.join(output, "Elixir/Foundation/Laws/_laws.lean"))
 
     assert statement =~ """
-           theorem «involution/2» (left : Lynx.Term) (right : Lynx.Term) :
-               «involution:ensures/2» left right = Except.ok Lynx.Term.true := by
+           theorem «involution/2» (left : Lynx.Term) (right : Lynx.Term)
+               (canonical_left : Lynx.Term.Canonical left) (canonical_right : Lynx.Term.Canonical right) :
+               «involution_ensures/2» left right = Except.ok Lynx.Term.true := by
            """
 
     assert Foundation.Laws.involution(1, :different)
@@ -50,7 +50,7 @@ defmodule Foundation.Qualification do
     File.mkdir_p!(output)
     export = Path.join(output, "proof.ndjson")
     refute File.exists?(export)
-    reports = Lynx.Laws.verify([Foundation.AdmittedLaws], export: export)
+    reports = Lynx.verify(Foundation.AdmittedLaws, Foundation.AdmittedLaws.laws(), export: export)
 
     File.write!(
       Path.join(output, "reports.txt"),
@@ -76,7 +76,7 @@ defmodule Foundation.Qualification do
     end
 
     reports =
-      Lynx.Laws.verify([Foundation.FalseLaws],
+      Lynx.verify(Foundation.FalseLaws, Foundation.FalseLaws.laws(),
         export: export,
         debug: :lean,
         debug_dir: output
@@ -88,7 +88,7 @@ defmodule Foundation.Qualification do
     )
 
     errors = for report <- reports, report.status == :error, do: report
-    assert [%{module: "Elixir.Foundation.FalseLaws.laws", diagnostics: diagnostics}] = errors
+    assert [%{module: "Elixir.Foundation.FalseLaws._laws", diagnostics: diagnostics}] = errors
     assert Enum.any?(diagnostics, &(&1.severity == :error and &1.message =~ "rfl"))
     refute File.exists?(export)
   end

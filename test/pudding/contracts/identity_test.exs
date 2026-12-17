@@ -22,13 +22,13 @@ defmodule Pudding.Contracts.IdentityTest do
     policy = candidate["executable_policy"]
     assert sha256(File.read!(Path.join(@root, policy["path"]))) == policy["sha256"]
 
-    # The immutable candidate binds Phase 02's initial law bytes. Phase 03 adds
-    # proofs only; compare executable law ASTs independently of those proofs.
+    # Compare the current named predicates with the owner-accepted law bodies.
     initial = File.read!(Path.join(@root, "proof/validator/contract/initial-laws.ex.txt"))
     current = File.read!(Path.join(@root, candidate["initial_law_source"]["path"]))
     assert sha256(initial) == candidate["initial_law_source"]["sha256"]
-    assert law_statements(current) == law_statements(initial)
-    assert length(law_statements(current)) == 3
+    initial_predicates = law_predicates(initial)
+    assert length(initial_predicates) == 6
+    assert named_predicates(current) == initial_predicates
 
     bindings =
       @root
@@ -41,27 +41,33 @@ defmodule Pudding.Contracts.IdentityTest do
     end
   end
 
-  defp law_statements(source) do
-    {_ast, statements} =
-      source
-      |> Code.string_to_quoted!()
-      |> Macro.prewalk([], fn
-        {:law, _, [call, opts]} = ast, acc ->
-          statement = {call, Keyword.take(opts, [:requires, :expects])}
+  defp law_predicates(source) do
+    {:__block__, _, modules} = source |> Code.string_to_quoted!() |> strip_metadata()
 
-          {normalized, _} =
-            Macro.prewalk(statement, nil, fn
-              {name, metadata, args}, state when is_list(metadata) -> {{name, [], args}, state}
-              node, state -> {node, state}
-            end)
+    for {:defmodule, _, [module, [do: {:__block__, _, definitions}]]} <- modules,
+        {:law, _, [{name, _, args}, opts]} <- definitions,
+        {option, suffix} <- [requires: "requires", expects: "ensures"] do
+      {module, "#{name}_#{suffix}", args, Keyword.fetch!(opts, option)}
+    end
+    |> Enum.sort()
+  end
 
-          {ast, [normalized | acc]}
+  defp named_predicates(source) do
+    {:__block__, _, modules} = source |> Code.string_to_quoted!() |> strip_metadata()
 
-        ast, acc ->
-          {ast, acc}
-      end)
+    for {:defmodule, _, [module, [do: {:__block__, _, definitions}]]} <- modules,
+        {:def, _, [{name, _, args}, [do: body]]} <- definitions,
+        String.ends_with?(Atom.to_string(name), ["_requires", "_ensures"]) do
+      {module, Atom.to_string(name), args, body}
+    end
+    |> Enum.sort()
+  end
 
-    statements
+  defp strip_metadata(ast) do
+    Macro.prewalk(ast, fn
+      {name, metadata, args} when is_list(metadata) -> {name, [], args}
+      node -> node
+    end)
   end
 
   defp sha256(bytes), do: :sha256 |> :crypto.hash(bytes) |> Base.encode16(case: :lower)

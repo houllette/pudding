@@ -7,12 +7,10 @@ Lynx owns program translation, runtime models, generated laws, and Lean checking
 
 ## Backend and trust boundary
 
-Use a pinned Lynx Git revision and its declared Lean toolchain. The initial
-source baseline is `99a6db764c154207cf3b28c35409d9b56c463357`, selecting Lean
-`leanprover/lean4:v4.35.0`; phase 01 must build and qualify it against the exact
-Elixir/OTP pins in `.tool-versions`. A local sibling checkout or host default
-is not a reproducible dependency. Record transitive inputs, licenses, platform,
-actual binaries, and checker identities. Do not patch installed dependencies.
+Use the published Lynx release pinned by `mix.lock` and its declared Lean
+toolchain. Record the exact backend, Elixir/OTP, platform, binaries, and checkers
+used to produce evidence. A backend upgrade requires fresh verification for the
+new inputs. Phase 01's Git and Lean pins describe its historical run.
 
 Lynx reconstructs Core from BEAM debug information and translates it into Lean
 functions over `Lynx.Term`. Pure law predicates return an `Except` result; a law
@@ -252,7 +250,7 @@ conformance, freshness, export/independent logs, and exclusions.
 | Evaluation | `bench/` |
 | Qualified interfaces and operator instructions | `docs/verification/` |
 
-Keep `reach` out of `lib/`. Add no supervision tree until persistent processes
+Add no supervision tree until persistent processes
 actually require one. Do not invent a new contract DSL, general backend framework,
 or solver integration to avoid the first proof. Package required owned proof assets
 deliberately; the current package allowlist does not include `proof/` automatically.

@@ -16,11 +16,6 @@ dependency and drive it through Mix. If it grows long-lived processes (solver
 or checker pools, caches for incremental runs), add an `Application` module
 deliberately rather than starting processes ad hoc.
 
-[`reach`](https://hexdocs.pm/reach) (program dependence graphs) is a
-**test-only** dependency. Tests may use it; `lib/` code must not. `precommit`
-and CI both run under `MIX_ENV=test`, so a `Reach` call in `lib/` would pass
-every check and then fail for anyone using Pudding outside its own test suite.
-
 Those four result categories are a contract, not a formatting choice. Code that
 can't establish a property must say so — never let an unhandled case, a
 timeout, or an unsupported construct fall through to "proved".

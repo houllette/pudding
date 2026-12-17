@@ -32,7 +32,7 @@ jobs:
       has_usage_rules: ${{ steps.check.outputs.has_usage_rules }}
       has_local_cluster: ${{ steps.check.outputs.has_local_cluster }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - id: check
         run: |
           if [ -f mix.exs ]; then
@@ -56,17 +56,17 @@ jobs:
     if: needs.detect.outputs.has_project == 'true'
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Set up BEAM
         id: beam
-        uses: erlef/setup-beam@v1
+        uses: erlef/setup-beam@v1.24.1
         with:
           version-file: .tool-versions
           version-type: strict
 
       - name: Cache deps and build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             deps
@@ -79,9 +79,9 @@ jobs:
       - name: Install pinned Lean (CI build tooling, not qualified proof evidence)
         run: |
           curl --fail --location --retry 2 \
-            https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
             -o "$RUNNER_TEMP/lean.tar.zst"
-          echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
           mkdir "$RUNNER_TEMP/lean"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -153,17 +153,17 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_project == 'true'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Set up BEAM
         id: beam
-        uses: erlef/setup-beam@v1
+        uses: erlef/setup-beam@v1.24.1
         with:
           version-file: .tool-versions
           version-type: strict
 
       - name: Cache deps and build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             deps
@@ -176,9 +176,9 @@ jobs:
       - name: Install pinned Lean (CI build tooling, not qualified proof evidence)
         run: |
           curl --fail --location --retry 2 \
-            https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
             -o "$RUNNER_TEMP/lean.tar.zst"
-          echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
           mkdir "$RUNNER_TEMP/lean"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -203,17 +203,17 @@ jobs:
     needs: detect
     if: needs.detect.outputs.has_project == 'true' && needs.detect.outputs.has_dialyxir == 'true'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Set up BEAM
         id: beam
-        uses: erlef/setup-beam@v1
+        uses: erlef/setup-beam@v1.24.1
         with:
           version-file: .tool-versions
           version-type: strict
 
       - name: Cache deps and build
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: |
             deps
@@ -226,7 +226,7 @@ jobs:
       # change doesn't force a full rebuild. Expects the dialyxir config in
       # mix.exs to write PLTs to priv/plts (see README).
       - name: Cache PLTs
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: priv/plts
           key: plt-${{ runner.os }}-${{ steps.beam.outputs.otp-version }}-${{ steps.beam.outputs.elixir-version }}-${{ hashFiles('mix.lock') }}
@@ -237,9 +237,9 @@ jobs:
       - name: Install pinned Lean (CI build tooling, not qualified proof evidence)
         run: |
           curl --fail --location --retry 2 \
-            https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst \
             -o "$RUNNER_TEMP/lean.tar.zst"
-          echo "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
           mkdir "$RUNNER_TEMP/lean"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
@@ -256,7 +256,7 @@ jobs:
     name: Lint workflows
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: docker://rhysd/actionlint:1.7.12
         with:
           args: -color

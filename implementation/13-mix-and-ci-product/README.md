@@ -20,7 +20,7 @@ honest documentation of trust, limitations, and costs.
 1. Package the Pudding library, approved pinned Lynx dependency, required owned
    proof assets, and bootstrap/recheck tooling. Test the actual package allowlist
    from a clean consumer without sibling paths, development/test dependencies,
-   unrecorded local toolchains, credentials, or warm caches. Keep Reach test-only.
+   unrecorded local toolchains, credentials, or warm caches.
 2. Document qualification/sandbox platform requirements and exact toolchain install,
    policy acceptance, verify/discover/replay commands, artifact retention, resource
    settings, and independent checking. Add an Application only if actual long-lived

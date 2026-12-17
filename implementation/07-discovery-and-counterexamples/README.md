@@ -46,7 +46,7 @@ concrete replay/regression bundles, and structured command output.
 ## Validation and handoff gate
 
 - [ ] A consumer can select a compiled fixture and accepted policy through the
-  Mix task, without manual Lean program editing or production `Reach` calls.
+  Mix task. The check uses the generated Lean program.
 - [ ] Search finds and shrinks the original violation; independent uninstrumented
   BEAM replay and saved regression identify exact artifacts and bytes.
 - [ ] Fixed valid inputs remain accepted; tested-without-proof remains unknown,

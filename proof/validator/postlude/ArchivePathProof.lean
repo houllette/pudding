@@ -1,3 +1,9 @@
+module
+
+public import Elixir.ArchivePath.Laws
+
+@[expose] public section
+
 -- Shared checked postlude. No executable translation is replaced here.
 namespace ArchivePathProof
 open Lynx
@@ -91,9 +97,8 @@ private theorem scan_slash (bytes part : List UInt8) (done : List (List UInt8)) 
     matchEnd_byte, matchInteger_byte]
   simp [extract, tail, show
     Term.list [Term.bitstring ⟨#[]⟩ 0 (by decide), Term.bitstring ⟨#[46]⟩ 0 (by decide),
-      Term.bitstring ⟨#[46,46]⟩ 0 (by decide)] = L [[], [46], [46,46]] from rfl,
-    member_forbidden]
-  by_cases h : forbidden part <;> simp_all [L]
+      Term.bitstring ⟨#[46,46]⟩ 0 (by decide)] = L [[], [46], [46,46]] from rfl]
+  by_cases h : forbidden part <;> simp_all [L, forbidden, eq_comm]
 
 private theorem scan_byte (byte : UInt8) (bytes part : List UInt8) (done : List (List UInt8))
     (nonzero : byte ≠ 0) (nonslash : byte ≠ 47) :
@@ -246,9 +251,9 @@ private theorem scanner (parts : List (List UInt8)) (done : List (List UInt8))
           simp [allGood, good, f, nul, List.append_assoc]
 
 theorem binary_contract (input : Term)
-    (requires : Elixir.ArchivePath.Laws.«binary_contract:requires/1» input = .ok Term.true) :
-    Elixir.ArchivePath.Laws.«binary_contract:ensures/1» input = .ok Term.true := by
-  cases input <;> simp [Elixir.ArchivePath.Laws.«binary_contract:requires/1», Erlang.erlang.«is_binary/1»] at requires
+    (requires : Elixir.ArchivePath.Laws.«binary_contract_requires/1» input = .ok Term.true) :
+    Elixir.ArchivePath.Laws.«binary_contract_ensures/1» input = .ok Term.true := by
+  cases input <;> simp [Elixir.ArchivePath.Laws.«binary_contract_requires/1», Erlang.erlang.«is_binary/1»] at requires
   rename_i bytes bits valid
   by_cases aligned : bits = 0
   · subst bits
@@ -260,23 +265,23 @@ theorem binary_contract (input : Term)
       have h := scanner (bs.splitOn 47) [] (List.splitOn_ne_nil 47 bs) (separated bs)
       rw [List.intercalate_splitOn] at h
       by_cases g : allGood (bs.splitOn 47) <;> simp only [g, ite_true, ite_false, List.reverse_nil, List.nil_append] at h ⊢ <;> exact h
-    change Elixir.ArchivePath.Laws.«binary_contract:ensures/1» (B bs) = _
-    simp only [Elixir.ArchivePath.Laws.«binary_contract:ensures/1», fixed, reference]
+    change Elixir.ArchivePath.Laws.«binary_contract_ensures/1» (B bs) = _
+    simp only [Elixir.ArchivePath.Laws.«binary_contract_ensures/1», fixed, reference]
     simp [Erlang.erlang.«=:=/2»]
   · simp [aligned] at requires
 
 theorem nonbinary_wrapper (input : Term)
-    (requires : Elixir.ArchivePath.Laws.«nonbinary_wrapper:requires/1» input = .ok Term.true) :
-    Elixir.ArchivePath.Laws.«nonbinary_wrapper:ensures/1» input = .ok Term.true := by
-  cases input <;> simp [Elixir.ArchivePath.Laws.«nonbinary_wrapper:requires/1»,
+    (requires : Elixir.ArchivePath.Laws.«nonbinary_wrapper_requires/1» input = .ok Term.true) :
+    Elixir.ArchivePath.Laws.«nonbinary_wrapper_ensures/1» input = .ok Term.true := by
+  cases input <;> simp [Elixir.ArchivePath.Laws.«nonbinary_wrapper_requires/1»,
     Erlang.erlang.«is_binary/1», Erlang.erlang.«not/1»] at requires ⊢
-  all_goals try { simp [Elixir.ArchivePath.Laws.«nonbinary_wrapper:ensures/1»,
+  all_goals try { simp [Elixir.ArchivePath.Laws.«nonbinary_wrapper_ensures/1»,
     Elixir.ArchivePath.Fixed.«validate/1», Erlang.erlang.«=:=/2»] }
   rename_i bytes bits valid
   by_cases aligned : bits = 0
   · subst bits
     simp at requires
-  · simp [Elixir.ArchivePath.Laws.«nonbinary_wrapper:ensures/1»,
+  · simp [Elixir.ArchivePath.Laws.«nonbinary_wrapper_ensures/1»,
       Elixir.ArchivePath.Fixed.«validate/1», Erlang.erlang.«=:=/2», aligned]
 
 end ArchivePathProof

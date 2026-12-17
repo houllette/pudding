@@ -2,7 +2,7 @@
 # Offline phase-01 qualification. Bootstrap the image once as documented.
 set -eu
 root=$(CDPATH='' cd -- "$(dirname "$0")/../.." && pwd)
-image=${FOUNDATION_IMAGE:-pudding-foundation:phase01}
+image=${FOUNDATION_IMAGE:-pudding-foundation:lean-4.36.0}
 output=${1:?Usage: sh proof/foundation/run.sh NEW_OUTPUT_DIRECTORY}
 # Keep bind sources on the shared workspace filesystem (macOS Podman does
 # not share the host /tmp with its Linux VM).
@@ -18,14 +18,15 @@ COPYFILE_DISABLE=1 COPY_EXTENDED_ATTRIBUTES_DISABLE=1 tar -cf "$inputs/source.ta
   lib test/fixtures/projects/foundation/mix.exs \
   test/fixtures/projects/foundation/mix.lock \
   test/fixtures/projects/foundation/lib test/fixtures/projects/foundation/test/qualification_test.exs
-# Committed source only, with SCM identity for ordinary Mix lock checking.
-test "$(git -C deps/lynx rev-parse HEAD)" = 99a6db764c154207cf3b28c35409d9b56c463357
-git -C deps/lynx bundle create "$inputs/lynx.bundle" HEAD
 cp proof/foundation/qualify.sh "$inputs/qualify.sh"
 cp proof/foundation/run.sh proof/foundation/Dockerfile "$output/"
-cp "$inputs/source.tar" "$inputs/lynx.bundle" "$inputs/qualify.sh" "$output/"
+cp "$inputs/source.tar" "$inputs/qualify.sh" "$output/"
 docker image inspect "$image" > "$output/image.json"
 docker version > "$output/container-version.txt"
+case $(docker version --format '{{.Server.Platform.Name}}') in
+  *Podman*) system_paths=unmask=ALL ;;
+  *) system_paths=systempaths=unconfined ;;
+esac
 # The enclosing Linux VM is part of the boundary. No host sockets, credentials,
 # environment forwarding, network, root capabilities, or host-writable source.
 # seccomp=unconfined allows bwrap's *nested* user namespace, not a privileged run.
@@ -34,7 +35,7 @@ date -u '+%Y-%m-%dT%H:%M:%SZ' > "$output/started-at.txt"
 set +e
 docker run --rm --user "$(id -u):$(id -g)" --network none --read-only --cap-drop ALL \
   --security-opt no-new-privileges --security-opt seccomp=unconfined \
-  --security-opt label=disable --security-opt unmask=ALL \
+  --security-opt label=disable --security-opt "$system_paths" \
   --pids-limit 256 --memory 6g --memory-swap 6g --cpus 4 \
   --ulimit nofile=1024:1024 --ulimit nproc=256:256 --ulimit core=0:0 \
   --tmpfs /scratch:rw,exec,nosuid,nodev,size=4g,mode=1777 \
