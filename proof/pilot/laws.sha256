@@ -1,0 +1,5 @@
+8a27c354b4bdb5aada454bef01a8bbf25154470008825d534d316e5abf4bd73f  Elixir/Pilot/Prefix/_laws.lean
+38d6dbc17ca2de73aa970811c98d6c637a2c9357cb75a3e1cf74fce5e361f318  Elixir/ArchivePath/Laws/_laws.lean
+fb3bbc712505dc110ee5d3a14f95d5fe2a0eee1bccf592fb925293a82b1a5fe0  Elixir/Pilot/FieldValue/_laws.lean
+a9399abbd85c7d75723916e35dbc117d51e71cf30034f164fdc7e950d1f5e5d7  Elixir/Pilot/Budget/_laws.lean
+c41414fcefb30076baa66ac8b3267706a618411b46ccd88751c7d4a40358b91b  Elixir/Pilot/Escape/_laws.lean

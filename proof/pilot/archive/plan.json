@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "pudding.archive_path.bytes/v1",
+  "module": "Elixir.ArchivePath.Laws",
+  "postlude": "ArchivePathProof",
+  "claims": [
+    {
+      "name": "binary_contract",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary_contract_requires",
+      "ensures": "binary_contract_ensures",
+      "target": "Elixir.ArchivePath.Fixed.validate/1",
+      "expectation": "All finite binaries return exactly the reference result for valid and invalid components."
+    },
+    {
+      "name": "nonbinary_wrapper",
+      "arguments": [
+        "input"
+      ],
+      "requires": "nonbinary_wrapper_requires",
+      "ensures": "nonbinary_wrapper_ensures",
+      "target": "Elixir.ArchivePath.Fixed.validate/1",
+      "expectation": "All nonbinaries return exactly {:error, :not_binary}."
+    }
+  ],
+  "beams": [
+    "Elixir.ArchivePath.Laws",
+    "Elixir.ArchivePath.Fixed",
+    "Elixir.Pudding.Contracts.PathPolicy",
+    "lists"
+  ],
+  "controls": [
+    "Elixir.ArchivePath.Vulnerable"
+  ],
+  "packages": {
+    "archive_path": "0.1.0"
+  },
+  "assumptions": [
+    "Idealized sufficient memory and normal execution",
+    "Elixir and OTP compiler, debug information, Lynx translation and runtime models",
+    "Lean kernel and toolchain with propext, Quot.sound and Classical.choice"
+  ],
+  "exclusions": [
+    "Filesystem interpretation, Unicode, decoding, symlinks, ZIP and safe extraction",
+    "Resource, deployment and side effect guarantees"
+  ],
+  "toolchain": {
+    "lynx": "0.4.0",
+    "lean": "4.36.0",
+    "elixir": "1.20.2",
+    "otp": "29.0.2"
+  },
+  "definitions": {
+    "Elixir.ArchivePath.Laws": "0aa55b4ee80a985453dc090a8691bbc5b2afb0cc8a63eb53df961d3bd170d179",
+    "Elixir.Pudding.Contracts.PathPolicy": "3e652d9e4396da51eb8155f31f84ec7ce8a8a9357be1ffd438f2a1efaa74d5e0"
+  },
+  "inputs": {
+    "checks.exs": {
+      "path": "checks.exs",
+      "sha256": "3085b686cbb1528d0c0f11021e77b8a032a924c2c8c4d6a02581844cd5dfdd78"
+    },
+    "postlude/ArchivePathProof.lean": {
+      "path": "../../validator/postlude/ArchivePathProof.lean",
+      "sha256": "b185e0cd185d66cdf35778aeba23d953d4670e3b8a835c3fe41d43835e652f19"
+    },
+    "contract.json": {
+      "path": "../../../test/fixtures/contracts/candidates/archive-path-v1.json",
+      "sha256": "f576679bad86234b75c59241be674e2cfab0bf0c704cdef8845f516057ea8d7f"
+    },
+    "acceptance.json": {
+      "path": "../../../test/fixtures/contracts/accepted/archive-path-v1.json",
+      "sha256": "a5e98649589a7ef637e672871af17de018a2a0854749cb589e0e4a33fdf72663"
+    }
+  }
+}

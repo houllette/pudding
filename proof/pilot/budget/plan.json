@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "pilot.diagnostic.bytes/v1",
+  "module": "Elixir.Pilot.Budget",
+  "postlude": "BudgetProof",
+  "claims": [
+    {
+      "name": "accounted",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "accounted",
+      "target": "Elixir.Pilot.Budget.visits/1",
+      "expectation": "The explicit visit count equals the length of any binary."
+    },
+    {
+      "name": "preview_exact",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "preview_exact",
+      "target": "Elixir.Pilot.Budget.preview/1",
+      "expectation": "Both synthetic previews preserve inputs of at most 32 bytes, otherwise return three dots, and emit at most 32 bytes."
+    }
+  ],
+  "beams": [],
+  "controls": [],
+  "packages": {},
+  "assumptions": [
+    "Idealized sufficient memory and normal execution",
+    "Elixir and OTP compiler, debug information, Lynx translation and runtime models",
+    "Lean kernel and toolchain with propext, Quot.sound and Classical.choice"
+  ],
+  "exclusions": [
+    "Absinthe itself, conversion, parsing and validation, cost of uninstrumented work",
+    "BEAM reductions, memory, time, asymptotic complexity and denial of service protection"
+  ],
+  "toolchain": {
+    "lynx": "0.4.0",
+    "lean": "4.36.0",
+    "elixir": "1.20.2",
+    "otp": "29.0.2"
+  },
+  "definitions": {
+    "Elixir.Pilot.Budget": "932df838e675e984f9c0bc15d716e6dedfcaf70101f005f06f5a94242bf9a45c"
+  },
+  "inputs": {
+    "checks.exs": {
+      "path": "checks.exs",
+      "sha256": "84c8efeb43ff72f12f6459bf8c64dbad8865349b03c717ead0b5d4f7537fa685"
+    },
+    "postlude/BudgetProof.lean": {
+      "path": "postlude/BudgetProof.lean",
+      "sha256": "f95d89996066773ec77b3f3b572119ceacca889f453897e71d693ae41987cd12"
+    },
+    "predicates.ex": {
+      "path": "predicates.ex",
+      "sha256": "4a3bde60c8bb26a0ca713e623bf70365d4eef6fa707b2383c33f67ad1fb611f8"
+    }
+  }
+}

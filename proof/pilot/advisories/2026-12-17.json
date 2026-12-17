@@ -1,0 +1,118 @@
+{
+  "archive_sha256": "3650cb7d4e4b5132b14e12a9b90245434e3dadf4e7acf4072c6f0aba40c50f5c",
+  "eligible_cves": 467,
+  "records": 548,
+  "selected": [
+    {
+      "cve": "CVE-2026-141134",
+      "id": "EEF-CVE-2026-141134",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:49:19.903Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-150367",
+      "id": "EEF-CVE-2026-150367",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:49:10.108Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-129750",
+      "id": "EEF-CVE-2026-129750",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:49:00.138Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-150520",
+      "id": "EEF-CVE-2026-150520",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:48:48.578Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-140444",
+      "id": "EEF-CVE-2026-140444",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:48:38.515Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-152216",
+      "id": "EEF-CVE-2026-152216",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:48:26.092Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-149194",
+      "id": "EEF-CVE-2026-149194",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:48:00.063Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-151143",
+      "id": "EEF-CVE-2026-151143",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:47:43.731Z",
+      "weaknesses": [
+        "CWE-770"
+      ]
+    },
+    {
+      "cve": "CVE-2026-146746",
+      "id": "EEF-CVE-2026-146746",
+      "packages": [
+        "absinthe"
+      ],
+      "published": "2026-12-17T02:47:27.482Z",
+      "weaknesses": [
+        "CWE-407"
+      ]
+    },
+    {
+      "cve": "CVE-2026-146897",
+      "id": "EEF-CVE-2026-146897",
+      "packages": [
+        "oban_web"
+      ],
+      "published": "2026-12-16T13:36:03.802Z",
+      "weaknesses": [
+        "CWE-79"
+      ]
+    }
+  ],
+  "source": "https://storage.googleapis.com/osv-vulnerabilities/Hex/all.zip"
+}

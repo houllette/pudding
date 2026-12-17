@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "pilot.html.text/v1",
+  "module": "Elixir.Pilot.Escape",
+  "postlude": "EscapeProof",
+  "claims": [
+    {
+      "name": "string_exact",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "string_exact",
+      "target": "Elixir.Plug.HTML.html_escape/1",
+      "expectation": "For every binary, substitute the five HTML metacharacters and preserve every other byte."
+    },
+    {
+      "name": "iodata_exact",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "iodata_exact",
+      "target": "Elixir.Plug.HTML.html_escape_to_iodata/1",
+      "expectation": "Flattening the iodata gives exactly the same byte substitution on every binary."
+    },
+    {
+      "name": "highlight_exact",
+      "arguments": [
+        "left",
+        "selected",
+        "right"
+      ],
+      "requires": "segments",
+      "ensures": "highlight_exact",
+      "target": "Elixir.Pilot.Escape.highlight/3",
+      "expectation": "Synthetic composition escapes three arbitrary binary fragments around two fixed markup tags."
+    }
+  ],
+  "beams": [
+    "Elixir.Plug.HTML"
+  ],
+  "controls": [],
+  "packages": {
+    "plug": "1.20.6"
+  },
+  "assumptions": [
+    "Idealized sufficient memory and normal execution",
+    "Elixir and OTP compiler, debug information, Lynx translation and runtime models",
+    "Lean kernel and toolchain with propext, Quot.sound and Classical.choice"
+  ],
+  "exclusions": [
+    "Oban Web itself, matching and segmentation, HTML contexts other than text, parser or browser behavior",
+    "UTF-8 validity, resource and deployment guarantees"
+  ],
+  "toolchain": {
+    "lynx": "0.4.0",
+    "lean": "4.36.0",
+    "elixir": "1.20.2",
+    "otp": "29.0.2"
+  },
+  "definitions": {
+    "Elixir.Pilot.Escape": "bc8b4cf3c80003055d2e964c71ddadf8e55b2d24df0cbdb9967f04bc561ef710"
+  },
+  "inputs": {
+    "checks.exs": {
+      "path": "checks.exs",
+      "sha256": "1487ca02d19d9c929700c0e94a2deae26e0215520bc09c80fa7255cf7e049457"
+    },
+    "postlude/EscapeProof.lean": {
+      "path": "postlude/EscapeProof.lean",
+      "sha256": "7c3c0daa3b3438194b07fbf98c329d7e00f1f31c4c074a7eac17d702a6f5c974"
+    },
+    "predicates.ex": {
+      "path": "predicates.ex",
+      "sha256": "19e476c07a211ff618b9d1d2b4fcc401052ffdfe648c8b648a1e22dd7a4d70ed"
+    }
+  }
+}

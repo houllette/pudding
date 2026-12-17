@@ -1,0 +1,33 @@
+--- a/ArchivePathProof.lean
++++ b/ArchivePathProof.lean
+@@ -35,8 +35,7 @@
+ private theorem member_forbidden (part : List UInt8) :
+-    Erlang.lists.«member/2» (B part) (L [[], [46], [46,46]]) =
+-      .ok (if forbidden part then Term.true else Term.false) := by
+-  simp [L, Erlang.lists.«member/2», forbidden]
++    Term.isMember (B part) [B [], B [46], B [46,46]] =
++      (if forbidden part then Term.true else Term.false) := by
++  simp [forbidden]
+   split <;> simp_all
+   split <;> simp_all
+-  split <;> simp_all
+
+@@ -66,4 +65,4 @@
+   simp only [Elixir.ArchivePath.Fixed.«finish/2», show
+-    Term.list [Term.bitstring ⟨#[]⟩ 0 (by decide), Term.bitstring ⟨#[46]⟩ 0 (by decide),
+-      Term.bitstring ⟨#[46,46]⟩ 0 (by decide)] = L [[], [46], [46,46]] from rfl,
++    [Term.bitstring ⟨#[]⟩ 0 (by decide), Term.bitstring ⟨#[46]⟩ 0 (by decide),
++      Term.bitstring ⟨#[46,46]⟩ 0 (by decide)] = [B [], B [46], B [46,46]] from rfl,
+     member_forbidden]
+@@ -97,7 +96,7 @@
+     matchEnd_byte, matchInteger_byte]
+-  simp [extract, tail, show
+-    Term.list [Term.bitstring ⟨#[]⟩ 0 (by decide), Term.bitstring ⟨#[46]⟩ 0 (by decide),
+-      Term.bitstring ⟨#[46,46]⟩ 0 (by decide)] = L [[], [46], [46,46]] from rfl]
+-  by_cases h : forbidden part <;> simp_all [L, forbidden, eq_comm]
++  simp only [extract, tail, show
++    [Term.bitstring ⟨#[]⟩ 0 (by decide), Term.bitstring ⟨#[46]⟩ 0 (by decide),
++      Term.bitstring ⟨#[46,46]⟩ 0 (by decide)] = [B [], B [46], B [46,46]] from rfl, member_forbidden]
++  by_cases h : forbidden part <;> simp_all [L, forbidden]
+
+ private theorem scan_byte (byte : UInt8) (bytes part : List UInt8) (done : List (List UInt8))

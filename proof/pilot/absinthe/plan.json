@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "id": "pilot.absinthe.name-prefix/v1",
+  "module": "Elixir.Pilot.Prefix",
+  "postlude": "PrefixProof",
+  "claims": [
+    {
+      "name": "exact",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "exact",
+      "target": "Elixir.Absinthe.Utils.split_double_underscores/1",
+      "expectation": "For every binary, split off all leading underscore pairs, leaving any single unpaired underscore and all other bytes intact."
+    },
+    {
+      "name": "progress",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "progress",
+      "target": "Elixir.Absinthe.Utils.split_double_underscores/1",
+      "expectation": "The parts concatenate to the original binary, and the suffix cannot trigger another leading-pair branch."
+    },
+    {
+      "name": "converted",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "converted",
+      "target": "Elixir.Absinthe.Adapter.LanguageConventions.to_internal_name/2",
+      "expectation": "For every binary and role :field, return the prefix followed by Utils.underscore of the suffix, using at most twice the input bytes."
+    }
+  ],
+  "beams": [
+    "Elixir.Absinthe.Utils",
+    "Elixir.Absinthe.Adapter.LanguageConventions"
+  ],
+  "controls": [],
+  "packages": {},
+  "assumptions": [
+    "Idealized sufficient memory and normal execution",
+    "Elixir and OTP compiler, debug information, Lynx translation and runtime models",
+    "Lean kernel and toolchain with propext, Quot.sound and Classical.choice"
+  ],
+  "exclusions": [
+    "Only selected unchanged modules compiled from Absinthe 1.14.2. The GraphQL pipeline, other adapters and deployment are outside the theorem.",
+    "Call counts, time or memory bounds and remediation of CVE-2026-150520"
+  ],
+  "toolchain": {
+    "lynx": "0.4.0",
+    "lean": "4.36.0",
+    "elixir": "1.20.2",
+    "otp": "29.0.2"
+  },
+  "definitions": {
+    "Elixir.Pilot.Prefix": "b24d7f6df916716650903eed3d692597e5ad597d008fca78fb9ba0fee1c9586f"
+  },
+  "inputs": {
+    "checks.exs": {
+      "path": "checks.exs",
+      "sha256": "5c6d0a8abf77fa6b805f7480ce01d9d5d37a806c643bbdb5db23d6a21a67a229"
+    },
+    "postlude/PrefixProof.lean": {
+      "path": "postlude/PrefixProof.lean",
+      "sha256": "183778653399c07e21a8a3fc8f2d40c66606a5921f5828b2a75f39335099cc38"
+    },
+    "predicates.ex": {
+      "path": "predicates.ex",
+      "sha256": "370b720546558f845603d1e015d693bc8e8e647d7359531d63180ab2790bde84"
+    }
+  },
+  "partial_fixpoints": [
+    "Elixir.Absinthe.Adapter.LanguageConventions.to_internal_name/2"
+  ]
+}

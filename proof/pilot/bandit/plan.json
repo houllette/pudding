@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "pilot.http.field-bytes/v1",
+  "module": "Elixir.Pilot.FieldValue",
+  "postlude": "FieldProof",
+  "claims": [
+    {
+      "name": "exact",
+      "arguments": [
+        "input"
+      ],
+      "requires": "binary",
+      "ensures": "exact",
+      "target": "Elixir.Bandit.Headers.field_value_valid?/1",
+      "expectation": "Accept a binary exactly when each byte is tab or at least 32 excluding 127. The empty binary passes."
+    }
+  ],
+  "beams": [
+    "Elixir.Bandit.Headers"
+  ],
+  "controls": [],
+  "packages": {
+    "bandit": "1.16.0"
+  },
+  "assumptions": [
+    "Idealized sufficient memory and normal execution",
+    "Elixir and OTP compiler, debug information, Lynx translation and runtime models",
+    "Lean kernel and toolchain with propext, Quot.sound and Classical.choice"
+  ],
+  "exclusions": [
+    "Caller use, edge whitespace, HTTP semantics and downstream handling",
+    "Resource and deployment guarantees"
+  ],
+  "toolchain": {
+    "lynx": "0.4.0",
+    "lean": "4.36.0",
+    "elixir": "1.20.2",
+    "otp": "29.0.2"
+  },
+  "definitions": {
+    "Elixir.Pilot.FieldValue": "a3e4e55b3df02114b9ccdb7992b82a3675ce97ad275c2fd75064de9fa664dd6e"
+  },
+  "inputs": {
+    "checks.exs": {
+      "path": "checks.exs",
+      "sha256": "1fd4e0d96ce671ca109ee4136bda54ac2b3f6091d4d2f78ce37e1d76dca4f2d5"
+    },
+    "postlude/FieldProof.lean": {
+      "path": "postlude/FieldProof.lean",
+      "sha256": "0f6adfab0f23f5f892fa93c17398aa0a90416f84366ad088dc9a943c3eb7e11f"
+    },
+    "predicates.ex": {
+      "path": "predicates.ex",
+      "sha256": "2beed66f06027d7041161309fb3dae37e34e0c93845ec81f5433c61026cb9ba4"
+    }
+  }
+}
