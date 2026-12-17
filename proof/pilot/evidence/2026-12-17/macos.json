@@ -1,0 +1,199 @@
+{
+  "exports": {
+    "absinthe": "332f509892f65fe313184ee85d16bf7afe78683af7b4a07dd410b08f1dc59d46",
+    "archive": "b3f375fc2384bf5f633b2f777e2b6852404753475cec5006fc3f61dcd9dfeab7",
+    "bandit": "a7370cd43b18372f40ed2cb73175b669e28534e238ffa204982f9341095ca712",
+    "budget": "b54ac9a5b6a657666d127a08afa7642889232cd6ea916d2cda4210390861f727",
+    "plug": "f5e0081a6a400cfdb2794eedb66761523fa8aa5f5e4f9192b5da3f45f477c2a8",
+    "diagnostic": "7c0917a6ce67882e895ad6c82c02566852072e882c5961d2254d4ebc43bb70ff"
+  },
+  "check_image": "sha256:d61ceda00c56ff493fb1ee8825b92cb356cdeec231b7e8445e14ee40401a9b6f",
+  "cases": {
+    "absinthe": {
+      "direct_ms": 8336,
+      "extra_guard_ms": 383,
+      "review_ms": 10185,
+      "check_direct_ms": 32240,
+      "pudding_replay_ms": 43259,
+      "baseline_id": "973e36937fcc661a68fc2b6cdc53b1e4f6b41ec44f9f324a2d27be406c28375e",
+      "plan_sha256": "a713bf625527cd03dd41e56989f2fbf97721256bf34db10e6d572f45d9c509fb",
+      "bundle_id": "ba1240cf89905dbdadd4e9a53f3458e48dd6206a4e79bf0df9e37acda6330169"
+    },
+    "archive": {
+      "direct_ms": 8229,
+      "extra_guard_ms": 248,
+      "review_ms": 9880,
+      "check_direct_ms": 31713,
+      "pudding_replay_ms": 41549,
+      "baseline_id": "8e66d6cee856e243cbcfd4148e905f61dbc73e2e848f3da6cc01314779eb5f3c",
+      "plan_sha256": "6fc4a93570079d6dc3768acbdd1c5108426320bb6d17fcdcdf69311a8bf335ff",
+      "bundle_id": "89f4e867031ca4d5f56cecff225dd9c029c787ec20494843cc9832f9ae117f15"
+    },
+    "bandit": {
+      "direct_ms": 6762,
+      "extra_guard_ms": 264,
+      "review_ms": 8330,
+      "check_direct_ms": 27835,
+      "pudding_replay_ms": 36160,
+      "baseline_id": "d5648de9bab0a2abcdc17d17d0e90244ea514d2c22242ca5134ef237b9ac27ee",
+      "plan_sha256": "08b17be164d6e1c72c0c758a1dfa43d75b0b844401904cafd8df195edd567213",
+      "bundle_id": "b67147ff18059090a1ea3e3e7af4e7612d130dc348b9745519333a044a3b1af7"
+    },
+    "budget": {
+      "direct_ms": 5864,
+      "extra_guard_ms": 271,
+      "review_ms": 7656,
+      "check_direct_ms": 26759,
+      "pudding_replay_ms": 35273,
+      "baseline_id": "3de38a19fb1c83adda8a548ec0b94f5a79343d49a074eddc0f5703c640d53bb5",
+      "plan_sha256": "7d0122e493c3744c3ef21864f0621870b8a0a9c548c79d0bbb5afce293230070",
+      "bundle_id": "e3d92e28806de2c518ab96aab3623c545b3636bb453b61d959fc213a71b25be6"
+    },
+    "plug": {
+      "direct_ms": 8281,
+      "extra_guard_ms": 291,
+      "review_ms": 9802,
+      "check_direct_ms": 33787,
+      "pudding_replay_ms": 43261,
+      "baseline_id": "8c5ed602804e9f3a481dd9d006d082f6231a65c7be415e5ff164477924960e35",
+      "plan_sha256": "ca0764f421f19a371b705a9d70a9fdb45106b429611615e837b1236b72bbca38",
+      "bundle_id": "4f097f8dc3e100ac6513c0cafbee01e9baa1a74aa02edc05e62f76c4b60e02c7"
+    }
+  },
+  "study_beams": {
+    "ebin/Elixir.Absinthe.Adapter.LanguageConventions.beam": "db5dbe969f5f555d707e8e80b66cb3855e49bd2fac8bb1aae23dd365998e1e7a",
+    "ebin/Elixir.Absinthe.Blueprint.Input.Integer.beam": "1c4598768bb2bb6b414208adcfb16ca2caf39db02e0644c2b83bacbfb53ff325",
+    "ebin/Elixir.Absinthe.Blueprint.Input.beam": "e9ae6cecec9c425a0fc1457fff504ec7274c8632358a08df6342855f03c270e1",
+    "ebin/Elixir.Absinthe.Phase.Document.Arguments.Parse.beam": "d0fee936b2143f712fb410f875d0a3a11ab9aa3b59e5fc5fefb29846410a57e5",
+    "ebin/Elixir.Absinthe.Phase.Document.Validation.NoFragmentCycles.beam": "c1467337a4af182bedfc964724851aaf3685ee55e1c1118e8c864619d1dea61b",
+    "ebin/Elixir.Absinthe.Phase.Document.Validation.RepeatableDirectives.beam": "5e618912872cda8e0402539657c0e25d20faae03b2505076958cda703164bd33",
+    "ebin/Elixir.Absinthe.Phase.Document.Validation.Result.beam": "93bfee680a28477c7afeb43f317095ef0e33164d7577d1bf6cbeae513577beef",
+    "ebin/Elixir.Absinthe.Phase.Document.Validation.UniqueOperationNames.beam": "0c4ce0653aac7a2c706e6483b6e09a9ee1212050068944bdde6d60cfa41f49cd",
+    "ebin/Elixir.Absinthe.Phase.Document.Variables.Coerce.beam": "3954088e98c90053d04bcc4ae23311ab5835c59343fca9914d2ea8297d89edc3",
+    "ebin/Elixir.Absinthe.Phase.Schema.beam": "f8289a2c7626bd3ce465f0b48a1ef27a740bc7fd6192bd40e5ca9dbe0ff5478b",
+    "ebin/Elixir.Absinthe.Resolution.Projector.beam": "389775fad682fde50a92a1f8b5eb2e6b8c6e51462855e785dce0d901457c129e",
+    "ebin/Elixir.Absinthe.Utils.beam": "b8a509b687abb8a33ac7c9793e56abe39cf05923ed45ef8585fc3f0c6fee10d3"
+  },
+  "phase_beam_sha256": "5e618912872cda8e0402539657c0e25d20faae03b2505076958cda703164bd33",
+  "times": {
+    "direct_ms": 37472,
+    "extra_guard_ms": 1457,
+    "review_ms": 45853,
+    "check_direct_ms": 152334,
+    "pudding_replay_ms": 199502,
+    "direct_with_guard_ms": 38929
+  },
+  "builds": {
+    "dev": {
+      "elixir": "1.20.2",
+      "erts": "17.0.2",
+      "lake_sha256": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "lock_sha256": "ba2e69f3e513e49da48754da8b393b6670d2d5e08ce453daadf45d94a77be9ff",
+      "lynx_beams_sha256": "5f2a53e716cf5aca1e12ab67c374fc0194f480b79485c1964b861e471e5f11d6",
+      "mix_env": "dev",
+      "mix_target": "host",
+      "model_sha256": "a58d7a01a8544b44478c790ad7336564481c46008c583f31467eff771c8b14fc",
+      "olean_sha256": "f01c6916fae06646a47ea6e08acae12687afcab694d3a20b5c804104959caa4c",
+      "otp": "29.0.2",
+      "replay_script_sha256": "faec69d0148d72e448070b97e9c4e38752c47d02858e95f67a2b8dbb673d7fee",
+      "reviewer_sha256": "caaedeec220c3b2d30edf9293f8d97c6b09aca2ccc780900c6086b95e3082c8f",
+      "runner_sha256": "0fa2b2a40a10182679ed8f32eb2b054bb13a31e156b7b4673116bb81e476b7ba"
+    },
+    "prod": {
+      "elixir": "1.20.2",
+      "erts": "17.0.2",
+      "lake_sha256": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+      "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+      "lock_sha256": "1f3310d57db3045b9bfbcd39d2dc9758fc6dba6e78b869bb914511c4dbce3629",
+      "lynx_beams_sha256": "dd238f6c0794d6bec40dc563c8ea332141148c188a8cd0c00f98f1be49a10e9e",
+      "mix_env": "prod",
+      "mix_target": "host",
+      "model_sha256": "a58d7a01a8544b44478c790ad7336564481c46008c583f31467eff771c8b14fc",
+      "olean_sha256": "f01c6916fae06646a47ea6e08acae12687afcab694d3a20b5c804104959caa4c",
+      "otp": "29.0.2",
+      "replay_script_sha256": "faec69d0148d72e448070b97e9c4e38752c47d02858e95f67a2b8dbb673d7fee",
+      "reviewer_sha256": "d0b31405793721b81af2d61d5d9a09607c3e3c2c50021a136731fd4e237af14b",
+      "runner_sha256": "0fa2b2a40a10182679ed8f32eb2b054bb13a31e156b7b4673116bb81e476b7ba"
+    }
+  },
+  "inputs": {
+    "absinthe": {
+      "packages": {
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.Absinthe.Adapter.LanguageConventions.beam": "db5dbe969f5f555d707e8e80b66cb3855e49bd2fac8bb1aae23dd365998e1e7a",
+        "beam/Elixir.Absinthe.Utils.beam": "b8a509b687abb8a33ac7c9793e56abe39cf05923ed45ef8585fc3f0c6fee10d3",
+        "predicates.beam": "a6927f3e466028f808637dfc004adb901ba4eec10f91cb0c0a8cffc36a5c4d31"
+      }
+    },
+    "archive": {
+      "packages": {
+        "archive_path": {
+          "app_sha256": "50804237eb14699cbbcc836e88095ee38fbeec3e406d43c294e17882381c3555",
+          "version": "0.1.0"
+        },
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.ArchivePath.Fixed.beam": "6eea0108a6f531ab465d3e08d9dde9d2e1b97bb532999a5b45f6b66f0c0b2ee1",
+        "beam/Elixir.ArchivePath.Laws.beam": "a8e2bf5cccae5466d6ff67b777e3fe4bbcd23069de5cb6a56e8122baa72ce5d5",
+        "beam/Elixir.ArchivePath.Vulnerable.beam": "31ef3c5463c727cac044ce7ee23eb2ae6d7b6f5c8c008baac6094bfa6fdd3f45",
+        "beam/Elixir.Pudding.Contracts.PathPolicy.beam": "571734b17cf3036cf04c592676895cc36586a9f26cde5427509947afdef4502f",
+        "beam/lists.beam": "12c73b561038d56693dfd19a14e36942732c91f4aa095de4cf5112c1d182a342"
+      }
+    },
+    "bandit": {
+      "packages": {
+        "bandit": {
+          "app_sha256": "86532ccd9cc6c2de8dc1dcda14c2b9466fd8a0f0ba0242752538657f26ddc973",
+          "version": "1.16.0"
+        },
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.Bandit.Headers.beam": "bf4276ced8c953368054180c40d87c2d0fd203bb776587e4fc37d54328dcccfa",
+        "predicates.beam": "f4cdcfd8a483dd1a569390bc99ea1f0fc812b809737a76a3751088226ccc5fbf"
+      }
+    },
+    "budget": {
+      "packages": {
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "predicates.beam": "0b48e86bfcdeddb512651e04fa05d92b27c44df2d1d4050bcd871d55e1c30c9d"
+      }
+    },
+    "plug": {
+      "packages": {
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        },
+        "plug": {
+          "app_sha256": "6993adfac402c6860db708ef792b21965c383e251bacc18c50df217c376f8766",
+          "version": "1.20.6"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.Plug.HTML.beam": "5c947936202de3f13814a0c3788909d4a85f590da037109ea840b8c607e9e012",
+        "predicates.beam": "c2cd9692fa3b417206256e99b64ed0360fe2f5bcc8b1a7a9a5c02d260cacd079"
+      }
+    }
+  }
+}

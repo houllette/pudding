@@ -1,0 +1,221 @@
+[absinthe]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+332f509892f65fe313184ee85d16bf7afe78683af7b4a07dd410b08f1dc59d46  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 6039 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 6038 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 6038 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[archive]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+b3f375fc2384bf5f633b2f777e2b6852404753475cec5006fc3f61dcd9dfeab7  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 6006 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 6005 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 6005 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[bandit]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+a7370cd43b18372f40ed2cb73175b669e28534e238ffa204982f9341095ca712  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5572 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 5571 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 5571 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[budget]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+b54ac9a5b6a657666d127a08afa7642889232cd6ea916d2cda4210390861f727  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5693 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 5692 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 5692 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[plug]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+f5e0081a6a400cfdb2794eedb66761523fa8aa5f5e4f9192b5da3f45f477c2a8  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5918 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 5917 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 5917 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[diagnostic]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+7c0917a6ce67882e895ad6c82c02566852072e882c5961d2254d4ebc43bb70ff  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5453 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 3 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term, Lynx.Dispatcher (118 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 projection functions of non-direct structure-likes rewritten to recursor form
+con-leche: accepted 5452 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 3 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term, Lynx.Dispatcher (118 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 projection functions of non-direct structure-likes rewritten to recursor form
+con-ron: accepted 5452 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[control-duplicate]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+7c09b33a8f8d00f2bf383ffea80b3bc455aa9dfc39b52033e56dc0f9df2a6c2c  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5432 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 5431 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 5431 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[control-circular]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+68a12e05c38932851c79e9a1218c2af1f8fd22348f6f2b36cbae2a51408299ef  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5693 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 5692 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 5692 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[control-refactor]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+b6cecc10fbae818b94d7a19fe754b64bd0a75f769da091e20b2aaf8ef94c1ad4  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5991 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 5990 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 5990 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext
+
+[control-scope]
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+f5e0081a6a400cfdb2794eedb66761523fa8aa5f5e4f9192b5da3f45f477c2a8  proof.ndjson
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 5918 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 5917 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 2 inductive blocks modelled in-process: Lean.Syntax, Lynx.Term (89 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 5917 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: Classical.choice, Quot.sound, propext

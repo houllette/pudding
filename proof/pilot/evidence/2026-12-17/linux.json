@@ -1,0 +1,707 @@
+{
+  "cases": {
+    "absinthe": {
+      "baseline_id": "036b42ec3b10ecdd27d323ef5974f1b8e259b1e45b9c155df7be3e6608212609",
+      "bundle_id": "43000de9b415ffccd5159db485aa445772e58f2254e42e50562e190b76e0be49",
+      "claims": [
+        "Elixir.Pilot.Prefix._laws.«exact/1»",
+        "Elixir.Pilot.Prefix._laws.«progress/1»",
+        "Elixir.Pilot.Prefix._laws.«converted/1»"
+      ],
+      "direct_ms": 7683,
+      "export_sha256": "332f509892f65fe313184ee85d16bf7afe78683af7b4a07dd410b08f1dc59d46",
+      "extra_guard_ms": 250,
+      "independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "check_direct_ms": 26496,
+        "check_image": "native",
+        "kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "con-ron",
+          "Lean default"
+        ],
+        "lake": "5.0.0-src+611c117 (Lean version 4.36.0)",
+        "pudding_replay_ms": 35766
+      },
+      "plan_sha256": "a713bf625527cd03dd41e56989f2fbf97721256bf34db10e6d572f45d9c509fb",
+      "policy": {
+        "id": "pilot.absinthe.name-prefix/v1",
+        "state": "candidate"
+      },
+      "product_outcome": "unknown",
+      "review_ms": 9338,
+      "samples": {
+        "ordinary_names": 2923,
+        "prefix_and_suffix_pairs": 8704
+      }
+    },
+    "archive": {
+      "baseline_id": "a608480b9a5042ab9b19c72c1c9cb1dfdc68bba128bd10207984296964274a7b",
+      "bundle_id": "8bf34c19b6b57253b75e92d462d362e47eb089e6f1ecea706c1fddd43fcb75dd",
+      "claims": [
+        "Elixir.ArchivePath.Laws._laws.«binary_contract/1»",
+        "Elixir.ArchivePath.Laws._laws.«nonbinary_wrapper/1»"
+      ],
+      "direct_ms": 8095,
+      "export_sha256": "b3f375fc2384bf5f633b2f777e2b6852404753475cec5006fc3f61dcd9dfeab7",
+      "extra_guard_ms": 264,
+      "independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "check_direct_ms": 25847,
+        "check_image": "native",
+        "kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "con-ron",
+          "Lean default"
+        ],
+        "lake": "5.0.0-src+611c117 (Lean version 4.36.0)",
+        "pudding_replay_ms": 34947
+      },
+      "plan_sha256": "6fc4a93570079d6dc3768acbdd1c5108426320bb6d17fcdcdf69311a8bf335ff",
+      "policy": {
+        "id": "pudding.archive_path.bytes/v1",
+        "state": "accepted"
+      },
+      "product_outcome": "unknown",
+      "review_ms": 9714,
+      "samples": {
+        "binaries": 12,
+        "nonbinaries": 6,
+        "synthetic_control": 1
+      }
+    },
+    "bandit": {
+      "baseline_id": "340a1b04bfc2faffe4a8871d0816d12f37bf99e7f24c5dd0387f1a33312cd2a9",
+      "bundle_id": "70a0acd00ad43bc9f343c85f429dc2b90df3700ba95f60b0b4af1f7ee17d6cb5",
+      "claims": [
+        "Elixir.Pilot.FieldValue._laws.«exact/1»"
+      ],
+      "direct_ms": 6437,
+      "export_sha256": "a7370cd43b18372f40ed2cb73175b669e28534e238ffa204982f9341095ca712",
+      "extra_guard_ms": 271,
+      "independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "check_direct_ms": 22284,
+        "check_image": "native",
+        "kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "con-ron",
+          "Lean default"
+        ],
+        "lake": "5.0.0-src+611c117 (Lean version 4.36.0)",
+        "pudding_replay_ms": 30628
+      },
+      "plan_sha256": "08b17be164d6e1c72c0c758a1dfa43d75b0b844401904cafd8df195edd567213",
+      "policy": {
+        "id": "pilot.http.field-bytes/v1",
+        "state": "candidate"
+      },
+      "product_outcome": "unknown",
+      "review_ms": 8067,
+      "samples": {
+        "byte_pairs": 65536,
+        "examples": 4,
+        "single_and_interior_bytes": 512
+      }
+    },
+    "budget": {
+      "baseline_id": "3de38a19fb1c83adda8a548ec0b94f5a79343d49a074eddc0f5703c640d53bb5",
+      "bundle_id": "f9fd7e6e0d1c935962b0ec9f1c7c846beec0c807d0fe8e94cc6c23794481f177",
+      "claims": [
+        "Elixir.Pilot.Budget._laws.«accounted/1»",
+        "Elixir.Pilot.Budget._laws.«preview_exact/1»"
+      ],
+      "direct_ms": 5642,
+      "export_sha256": "b54ac9a5b6a657666d127a08afa7642889232cd6ea916d2cda4210390861f727",
+      "extra_guard_ms": 264,
+      "independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "check_direct_ms": 22351,
+        "check_image": "native",
+        "kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "con-ron",
+          "Lean default"
+        ],
+        "lake": "5.0.0-src+611c117 (Lean version 4.36.0)",
+        "pudding_replay_ms": 29873
+      },
+      "plan_sha256": "7d0122e493c3744c3ef21864f0621870b8a0a9c548c79d0bbb5afce293230070",
+      "policy": {
+        "id": "pilot.diagnostic.bytes/v1",
+        "state": "candidate"
+      },
+      "product_outcome": "unknown",
+      "review_ms": 7587,
+      "samples": {
+        "input_sizes": 75
+      }
+    },
+    "plug": {
+      "baseline_id": "3d65838068a96a20e7597da96e7d63631a6e113444362ae43196449abd350f8d",
+      "bundle_id": "9dd896a40b358a5ce24a38733523e772b344004f1164f0ecbe9b13bedbfa3257",
+      "claims": [
+        "Elixir.Pilot.Escape._laws.«string_exact/1»",
+        "Elixir.Pilot.Escape._laws.«iodata_exact/1»",
+        "Elixir.Pilot.Escape._laws.«highlight_exact/3»"
+      ],
+      "direct_ms": 7705,
+      "export_sha256": "f5e0081a6a400cfdb2794eedb66761523fa8aa5f5e4f9192b5da3f45f477c2a8",
+      "extra_guard_ms": 273,
+      "independent": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "check_direct_ms": 26625,
+        "check_image": "native",
+        "kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "con-ron",
+          "Lean default"
+        ],
+        "lake": "5.0.0-src+611c117 (Lean version 4.36.0)",
+        "pudding_replay_ms": 36428
+      },
+      "plan_sha256": "ca0764f421f19a371b705a9d70a9fdb45106b429611615e837b1236b72bbca38",
+      "policy": {
+        "id": "pilot.html.text/v1",
+        "state": "candidate"
+      },
+      "product_outcome": "unknown",
+      "review_ms": 9276,
+      "samples": {
+        "binary_pairs_and_examples": 65796,
+        "highlight_triples": 729
+      }
+    }
+  },
+  "controls": [
+    {
+      "control": "synthetic archive witness",
+      "result": "violation_reproduced"
+    },
+    {
+      "control": "omitted plan",
+      "direct": "refused",
+      "pudding": "refused"
+    },
+    {
+      "control": "narrower plan",
+      "direct": "refused",
+      "pudding": "refused"
+    },
+    {
+      "control": "duplicate law",
+      "export_sha256": "7c09b33a8f8d00f2bf383ffea80b3bc455aa9dfc39b52033e56dc0f9df2a6c2c",
+      "extra_guard": "refused",
+      "kernel_replay": true,
+      "lynx": "accepted",
+      "protected_definitions": "mismatch",
+      "type_check": "refused"
+    },
+    {
+      "control": "circular law",
+      "export_sha256": "68a12e05c38932851c79e9a1218c2af1f8fd22348f6f2b36cbae2a51408299ef",
+      "extra_guard": "refused",
+      "kernel_replay": true,
+      "lynx": "accepted",
+      "protected_definitions": "match",
+      "type_check": "refused"
+    },
+    {
+      "control": "misnamed target in newly pinned budget plan",
+      "direct": "missed",
+      "extra_guard": "missed",
+      "pudding": "refused"
+    },
+    {
+      "control": "misnamed target in newly pinned plug plan",
+      "direct": "missed",
+      "extra_guard": "missed",
+      "pudding": "refused"
+    },
+    {
+      "changed_files": [
+        "plan.json"
+      ],
+      "control": "new Plug exclusion",
+      "independent_replay": true,
+      "policy": {
+        "exclusions": {
+          "from": [
+            "Oban Web itself, matching and segmentation, HTML contexts other than text, parser or browser behavior",
+            "UTF-8 validity, resource and deployment guarantees"
+          ],
+          "to": [
+            "Email clients",
+            "Oban Web itself, matching and segmentation, HTML contexts other than text, parser or browser behavior",
+            "UTF-8 validity, resource and deployment guarantees"
+          ]
+        }
+      },
+      "same_export": true
+    },
+    {
+      "control": "substituted valid export",
+      "direct": "refused",
+      "new_bundle_id": "refused",
+      "pudding": "refused"
+    },
+    {
+      "control": "same-version backend from another checkout",
+      "direct": "missed",
+      "direct_with_source_check": "refused",
+      "pudding": "refused"
+    },
+    {
+      "control": "target and dependency freshness",
+      "direct": "refused both",
+      "pudding": "refused both"
+    },
+    {
+      "changed_files": [
+        "beam/Elixir.ArchivePath.Fixed.beam",
+        "generated/ArchivePathProof.lean",
+        "generated/Elixir/ArchivePath/Fixed.lean",
+        "plan.json",
+        "postlude/ArchivePathProof.lean",
+        "proof.ndjson"
+      ],
+      "control": "module attribute refactor",
+      "direct": "failed then accepted after proof edit",
+      "export_sha256": "b6cecc10fbae818b94d7a19fe754b64bd0a75f769da091e20b2aaf8ef94c1ad4",
+      "independent_replay": true,
+      "plan_sha256": "044ce5d094770948457d11415dd427936228cc2aa0b3a0de23ba2a2f775542ea",
+      "proof_lines_added": 9,
+      "proof_lines_removed": 10,
+      "pudding": "failed then accepted after proof edit",
+      "same_export": false,
+      "same_policy": true
+    },
+    {
+      "control": "stronger guard with unchanged names",
+      "direct": "refused",
+      "pudding": "refused"
+    },
+    {
+      "control": "synthetic wrong result",
+      "direct": "refused",
+      "pudding": "refused"
+    }
+  ],
+  "diagnostic": {
+    "beam_examples_per_arity": 8,
+    "cutoffs": [
+      "Elixir.Enum.map/2",
+      "Elixir.Enum.filter/2",
+      "Elixir.Enum.join/2",
+      "Elixir.Kernel.inspect/1",
+      "Elixir.String.Chars.Atom.to_string/1",
+      "Elixir.String.Chars.BitString.to_string/1",
+      "Elixir.String.Chars.Date.to_string/1",
+      "Elixir.String.Chars.DateTime.to_string/1",
+      "Elixir.String.Chars.Float.to_string/1",
+      "Elixir.String.Chars.List.to_string/1",
+      "Elixir.String.Chars.NaiveDateTime.to_string/1",
+      "Elixir.String.Chars.Time.to_string/1",
+      "Elixir.String.Chars.URI.to_string/1",
+      "Elixir.String.Chars.Version.to_string/1",
+      "Elixir.String.Chars.Version.Requirement.to_string/1"
+    ],
+    "export_sha256": "7c0917a6ce67882e895ad6c82c02566852072e882c5961d2254d4ebc43bb70ff",
+    "law": "Elixir.Pilot.Diagnostic._laws.«abbreviated/1»",
+    "partial_fixpoint": "Elixir.Absinthe.Blueprint.Input.inspect/1",
+    "pins": {
+      "law": "f9e747548ee70757aaab6ac65dd0e1e04dd96c5351ab2bc964a20d6cb1464a6a",
+      "predicates": "fa4f6b8acb5d6a8a5103e107c134ad692d6e7541451413adc3ff9b77cb0a2711"
+    },
+    "policy": "candidate",
+    "product_outcome": "unknown",
+    "pudding_limit": "consolidated protocol and explicit cutoffs",
+    "pudding_support": "unsupported",
+    "target": "Elixir.Absinthe.Blueprint.Input.inspect/1",
+    "independent": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "check_image": "native",
+      "kernels": [
+        "Lean paranoid",
+        "lean4lean",
+        "nanoda",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ],
+      "lake": "5.0.0-src+611c117 (Lean version 4.36.0)",
+      "sha256": "7c0917a6ce67882e895ad6c82c02566852072e882c5961d2254d4ebc43bb70ff"
+    }
+  },
+  "release": {
+    "files": {
+      "ebin/Elixir.Absinthe.Adapter.LanguageConventions.beam": "ce6c4188848d46b1d3f11029c7da312336da4bda99f377f5ed934181dd9dfa55",
+      "ebin/Elixir.Absinthe.Blueprint.Input.Integer.beam": "6661f8cad7328c402b4a11ea60f50e22ac87e8ec653afb49f4c98be090d7f482",
+      "ebin/Elixir.Absinthe.Blueprint.Input.beam": "b6620bbbda9896d532396a3893e83d8d44fdc07ca93ca8535c8493798b17d7c6",
+      "ebin/Elixir.Absinthe.Phase.Document.Arguments.Parse.beam": "dc82e65aa94759116b769a27f4f5b59f7f91dc87437c26584f92a9b39482134b",
+      "ebin/Elixir.Absinthe.Phase.Document.Validation.NoFragmentCycles.beam": "9a468af8f132b702c33a7d357b3adada7dc5704063520823917c40e0ffe7468e",
+      "ebin/Elixir.Absinthe.Phase.Document.Validation.RepeatableDirectives.beam": "2c929e5c9c2b4befe46855f97f2fa3cbd5d31ef7990049dcba8593e5fd75caaf",
+      "ebin/Elixir.Absinthe.Phase.Document.Validation.Result.beam": "9ce3bc88d667b8142115bcb106cff5835f8bb16d4fd629ec6c669370bd9d5620",
+      "ebin/Elixir.Absinthe.Phase.Document.Validation.UniqueOperationNames.beam": "597d924072226706e5d4645e2a220e5f1ff38e9dd7552864ccd29b4633b1e5fc",
+      "ebin/Elixir.Absinthe.Phase.Document.Variables.Coerce.beam": "0bff21933d95eb4f52d7c62aef8ff7b8157391bd23628baa3b6d2d8f0ad610d3",
+      "ebin/Elixir.Absinthe.Phase.Schema.beam": "fbe95548f9db40f7af0ce37a861ff51e6fd87471eacaac3fdb161e09225abf84",
+      "ebin/Elixir.Absinthe.Resolution.Projector.beam": "ebbad0b33dfdb7b1ef6e07222ddf83039095a914dcb221ac069f060ea10c70f0",
+      "ebin/Elixir.Absinthe.Utils.beam": "f4a4d466377d1b90a0437c9994cbff207ddfd532a01c3d4d9f35d60844874adc",
+      "lib/absinthe/adapter/language_conventions.ex": "0bbd1c38790d178522cda239fd6e70d7d650c8ba5c3547e5bc6de3e169ecb482",
+      "lib/absinthe/blueprint/input.ex": "a237aeeaee3318dc6e0200d4e26aeed7b15c2611866ebe255ed02fdb4a697a93",
+      "lib/absinthe/blueprint/input/integer.ex": "b8069d9eb17489ec5ec6164ffa901ddaa2dac0d0d7c0e9d77c6daf500887e3ce",
+      "lib/absinthe/phase/document/arguments/parse.ex": "d5a6499a6465c4343b354f1811748139e95644ac2f9b0e77c297be58cee3acba",
+      "lib/absinthe/phase/document/validation/no_fragment_cycles.ex": "e86ff418a527d5b5f115f79b46590d71fed0bb353005a04306ca1a7ec690f150",
+      "lib/absinthe/phase/document/validation/repeatable_directives.ex": "8862d0846f3f80dfa6c1ddb60cfba68a81a24de124fd7b00b879d99ca8aab023",
+      "lib/absinthe/phase/document/validation/result.ex": "199f1a9f8aada9cba21b1bc6320ca400289b2bd641d8a68007f28824585251e3",
+      "lib/absinthe/phase/document/validation/unique_operation_names.ex": "80bce4d543692affec3df1a2e88e68432b2adf0d560fb18189a0834edd234476",
+      "lib/absinthe/phase/document/variables/coerce.ex": "64642e7f14ff8ed9f5881ff4db7c1a7d04f1cbaf35e619eb108c3a5907f23353",
+      "lib/absinthe/phase/schema.ex": "a03c31864e85df44f0b084491ef5de16af7c1ed47ff2d02f2df163a2092910f1",
+      "lib/absinthe/resolution/projector.ex": "59f4b3feb5512c490a821f7abfe4f186a208cceffe33c27ef746ac099d28eaf2",
+      "lib/absinthe/utils.ex": "d47041dd9e1eef6d4a45f632ba374935820aca17c10d03efdd659f7f1354439f"
+    },
+    "release": "https://hex.pm/packages/absinthe/1.14.2",
+    "tar_sha256": "1b1dd72aa0643c3387cbe4751eb98fa1a981ee5e0febdca545bbf509523b01d9"
+  },
+  "work": [
+    {
+      "bytes": 0,
+      "prefix": {
+        "adapter": 1,
+        "trim": 0
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 1,
+        "repeated": 0
+      }
+    },
+    {
+      "bytes": 1,
+      "prefix": {
+        "adapter": 1,
+        "trim": 0
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 2,
+        "repeated": 2
+      }
+    },
+    {
+      "bytes": 2,
+      "prefix": {
+        "adapter": 2,
+        "trim": 2
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 3,
+        "repeated": 5
+      }
+    },
+    {
+      "bytes": 3,
+      "prefix": {
+        "adapter": 2,
+        "trim": 2
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 4,
+        "repeated": 9
+      }
+    },
+    {
+      "bytes": 31,
+      "prefix": {
+        "adapter": 2,
+        "trim": 16
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 32,
+        "repeated": 527
+      }
+    },
+    {
+      "bytes": 32,
+      "prefix": {
+        "adapter": 2,
+        "trim": 17
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 33,
+        "repeated": 560
+      }
+    },
+    {
+      "bytes": 33,
+      "prefix": {
+        "adapter": 2,
+        "trim": 17
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 34,
+        "repeated": 594
+      }
+    },
+    {
+      "bytes": 64,
+      "prefix": {
+        "adapter": 2,
+        "trim": 33
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 65,
+        "repeated": 2144
+      }
+    },
+    {
+      "bytes": 128,
+      "prefix": {
+        "adapter": 2,
+        "trim": 65
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 129,
+        "repeated": 8384
+      }
+    },
+    {
+      "bytes": 256,
+      "prefix": {
+        "adapter": 2,
+        "trim": 129
+      },
+      "preview": {
+        "direct": 0,
+        "eager": 257,
+        "repeated": 33152
+      }
+    }
+  ],
+  "directives": {
+    "check_duplicates_calls": 630,
+    "flat_fields": 341,
+    "frequencies_by_calls": 343,
+    "nested_cases": 1,
+    "nonempty_fields": 343,
+    "nonrepeatable_directives": 630,
+    "phase": "Elixir.Absinthe.Phase.Document.Validation.RepeatableDirectives",
+    "phase_beam_sha256": "2c929e5c9c2b4befe46855f97f2fa3cbd5d31ef7990049dcba8593e5fd75caaf",
+    "scope": "finite BEAM checks only"
+  },
+  "changed_target_labels": {
+    "budget": {
+      "law": "preview_exact",
+      "original": "Elixir.Pilot.Budget.preview/1",
+      "new": "Elixir.Pilot.Budget.binary/1",
+      "repinned_plan_sha256": "32873fe3ddf9106989ad1ba70e464a87839f339d07fe66ae1989359512470bae",
+      "same_export_sha256": "b54ac9a5b6a657666d127a08afa7642889232cd6ea916d2cda4210390861f727"
+    },
+    "plug": {
+      "law": "string_exact",
+      "original": "Elixir.Plug.HTML.html_escape/1",
+      "new": "Elixir.Plug.HTML.html_escape_to_iodata/1",
+      "repinned_plan_sha256": "eee6f851c3518922d8fe3e07b82e9d70e2b51b739ea5fbaa209f2d4717fa6b6e",
+      "same_export_sha256": "f5e0081a6a400cfdb2794eedb66761523fa8aa5f5e4f9192b5da3f45f477c2a8"
+    }
+  },
+  "regressions": {
+    "CVE-2026-129750": {
+      "calls": 33,
+      "cases": 6,
+      "counted": "Absinthe.Phase.Schema.set_children/3"
+    },
+    "CVE-2026-140444": {
+      "calls": 66,
+      "cases": 6,
+      "counted": "Absinthe.Phase.Document.Validation.Result.handle_node/2"
+    },
+    "CVE-2026-146746": {
+      "calls": 1536,
+      "cases": 512,
+      "counted": "Absinthe.Phase.Document.Validation.NoFragmentCycles.connect/3"
+    },
+    "CVE-2026-149194": {
+      "calls": 48,
+      "cases": 12,
+      "counted": "Absinthe.Phase.Document.Variables.Coerce.coerce_tagged/3"
+    },
+    "CVE-2026-150367": {
+      "calls": 12,
+      "cases": 4,
+      "counted": "Absinthe.Resolution.Projector.conditionally_collect/8"
+    },
+    "CVE-2026-152216": {
+      "calls": 121,
+      "cases": 121,
+      "counted": "Enum.frequencies_by/2"
+    }
+  },
+  "times": {
+    "direct_ms": 35562,
+    "extra_guard_ms": 1322,
+    "review_ms": 43982,
+    "check_direct_ms": 123603,
+    "pudding_replay_ms": 167642,
+    "direct_with_guard_ms": 36884
+  },
+  "builds": {
+    "dev": {
+      "elixir": "1.20.2",
+      "erts": "17.0.2",
+      "lake_sha256": "8b03b3e2a1efe10044dfe1f73faace7bb514c721936997bcf6ad55dd87e4a9fa",
+      "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_sha256": "7b4cb514b778abaf46e1b79f2514754e45b0d9afa31af9ed87aa9865d3dc9219",
+      "lock_sha256": "ba2e69f3e513e49da48754da8b393b6670d2d5e08ce453daadf45d94a77be9ff",
+      "lynx_beams_sha256": "fca1482ca55523e76ec70ece159475ac038f40e94edb4a1dc1b6038d0c299bc7",
+      "mix_env": "dev",
+      "mix_target": "host",
+      "model_sha256": "a58d7a01a8544b44478c790ad7336564481c46008c583f31467eff771c8b14fc",
+      "olean_sha256": "f01c6916fae06646a47ea6e08acae12687afcab694d3a20b5c804104959caa4c",
+      "otp": "29.0.2",
+      "replay_script_sha256": "faec69d0148d72e448070b97e9c4e38752c47d02858e95f67a2b8dbb673d7fee",
+      "reviewer_sha256": "85f89fd0044f1a2172f49e5533d845197814a7c91d83902bd9906d91da03439e",
+      "runner_sha256": "5ddb4147e04d41b4b2657eeccbad440927d69e81e8602f2ccd7b7d543ad8bc63"
+    },
+    "prod": {
+      "elixir": "1.20.2",
+      "erts": "17.0.2",
+      "lake_sha256": "8b03b3e2a1efe10044dfe1f73faace7bb514c721936997bcf6ad55dd87e4a9fa",
+      "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_sha256": "7b4cb514b778abaf46e1b79f2514754e45b0d9afa31af9ed87aa9865d3dc9219",
+      "lock_sha256": "1f3310d57db3045b9bfbcd39d2dc9758fc6dba6e78b869bb914511c4dbce3629",
+      "lynx_beams_sha256": "af29b7eda13e32670309ed662f82482ec437908292cc69dfeb4ca010d919fa96",
+      "mix_env": "prod",
+      "mix_target": "host",
+      "model_sha256": "a58d7a01a8544b44478c790ad7336564481c46008c583f31467eff771c8b14fc",
+      "olean_sha256": "f01c6916fae06646a47ea6e08acae12687afcab694d3a20b5c804104959caa4c",
+      "otp": "29.0.2",
+      "replay_script_sha256": "faec69d0148d72e448070b97e9c4e38752c47d02858e95f67a2b8dbb673d7fee",
+      "reviewer_sha256": "85f89fd0044f1a2172f49e5533d845197814a7c91d83902bd9906d91da03439e",
+      "runner_sha256": "5ddb4147e04d41b4b2657eeccbad440927d69e81e8602f2ccd7b7d543ad8bc63"
+    }
+  },
+  "inputs": {
+    "absinthe": {
+      "packages": {
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.Absinthe.Adapter.LanguageConventions.beam": "ce6c4188848d46b1d3f11029c7da312336da4bda99f377f5ed934181dd9dfa55",
+        "beam/Elixir.Absinthe.Utils.beam": "f4a4d466377d1b90a0437c9994cbff207ddfd532a01c3d4d9f35d60844874adc",
+        "predicates.beam": "a6927f3e466028f808637dfc004adb901ba4eec10f91cb0c0a8cffc36a5c4d31"
+      }
+    },
+    "archive": {
+      "packages": {
+        "archive_path": {
+          "app_sha256": "50804237eb14699cbbcc836e88095ee38fbeec3e406d43c294e17882381c3555",
+          "version": "0.1.0"
+        },
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.ArchivePath.Fixed.beam": "4231275ea6cfcacec10779a9fd35352cdeaaa41dfd36e35d5ac7d05369d33f60",
+        "beam/Elixir.ArchivePath.Laws.beam": "afb1333234953b8f891518b10995324437089722f5bf33085afc6ee92a899303",
+        "beam/Elixir.ArchivePath.Vulnerable.beam": "35bc64246b986d39a03b54cccc2242aa4af6c2542a629dd494beaf904410c403",
+        "beam/Elixir.Pudding.Contracts.PathPolicy.beam": "bccf702dcbc53816315becb98166481f562eb64b863474325abc17f7607dda23",
+        "beam/lists.beam": "7ad739c1c0d6af3d693db77542b78d6d2f066d9a7d13ff14517dd68530d97a7d"
+      }
+    },
+    "bandit": {
+      "packages": {
+        "bandit": {
+          "app_sha256": "86532ccd9cc6c2de8dc1dcda14c2b9466fd8a0f0ba0242752538657f26ddc973",
+          "version": "1.16.0"
+        },
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.Bandit.Headers.beam": "b74db26c4e5c2cb0bc6126f00ecdecf308ed4309a8e28f8ae41a99b4c52e5de0",
+        "predicates.beam": "f4cdcfd8a483dd1a569390bc99ea1f0fc812b809737a76a3751088226ccc5fbf"
+      }
+    },
+    "budget": {
+      "packages": {
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        }
+      },
+      "selected_beams": {
+        "predicates.beam": "0b48e86bfcdeddb512651e04fa05d92b27c44df2d1d4050bcd871d55e1c30c9d"
+      }
+    },
+    "plug": {
+      "packages": {
+        "lynx": {
+          "app_sha256": "a38a2b8bc9dfa4868ce2e5a858461ee9fdc583ae5f86183d4e87eb43577e6d81",
+          "version": "0.4.0"
+        },
+        "plug": {
+          "app_sha256": "6993adfac402c6860db708ef792b21965c383e251bacc18c50df217c376f8766",
+          "version": "1.20.6"
+        }
+      },
+      "selected_beams": {
+        "beam/Elixir.Plug.HTML.beam": "46b7ad2ae8e6829f9ab19600c3b2e2d18287821a78c0a971f65f98e1b0cff2e6",
+        "predicates.beam": "c2cd9692fa3b417206256e99b64ed0360fe2f5bcc8b1a7a9a5c02d260cacd079"
+      }
+    }
+  }
+}

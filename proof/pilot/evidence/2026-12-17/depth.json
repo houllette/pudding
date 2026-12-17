@@ -1,0 +1,32 @@
+{
+  "export_sha256": "39e966b38ab7a0fc1599c27e4ebdf7a9352e21e848ed42a3c96f687ddfadfe90",
+  "generated_postlude_sha256": "e7bd169944a69d1379011cbfea0bec3bfbf1d433bc317235b3a4f796a9b2a70e",
+  "source_sha256": "ada116728a482e701b1ab1b3042cd2174cad6038075f4a45f711c3b986ac5c70",
+  "theorems": [
+    "PrefixDepth.unfoldOnce",
+    "PrefixDepth.twoUnfoldings",
+    "PrefixDepth.oneInsufficient"
+  ],
+  "unchanged": [
+    "Elixir.Absinthe.Utils",
+    "Elixir.Absinthe.Adapter.LanguageConventions",
+    "Elixir.Pilot.Prefix",
+    "PrefixProof"
+  ],
+  "independent": {
+    "lake": "5.0.0-src+611c117 (Lean version 4.36.0)",
+    "kernels": [
+      "Lean paranoid",
+      "lean4lean",
+      "nanoda",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
