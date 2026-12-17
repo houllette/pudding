@@ -1,4 +1,7 @@
-# Shared implementation contract
+# Historical implementation contract
+
+The numbered roadmap is paused. See the [active pilot](../proof/pilot/README.md)
+for the supported scope, commands and trust boundary.
 
 Read this with [AGENTS.md](../AGENTS.md) for every phase. Paths are proposed
 landing zones, not implemented APIs. Pudding owns security policy, controlled
@@ -22,9 +25,10 @@ expectation to return `.ok Lynx.Term.true`, not raw equality of two computations
 that could both be exhausted. Requirements must themselves implement the accepted
 domain: a requirement that fails to return true silently removes that input.
 
-Prefer `Lynx.Case` for direct fixture proofs and `Lynx.Laws.verify/2` for the
-product adapter. The latter accepts law modules or in-memory law BEAM binaries;
-it returns dependency-ordered reports and raises on translation/runner failures.
+With [Lynx 0.4.0](https://hexdocs.pm/lynx/0.4.0/Lynx.html#verify/3) use
+`Lynx.verify(module_or_beam, laws, options)`. The caller passes explicit law maps.
+Preserve each `Lynx.Term.Canonical` premise and distinguish concurrent laws from
+pure successful-return obligations. Translation or runner failures can raise.
 All reports must succeed, and all required obligations must be present. Neither
 an empty report list, dependency-only success, absent law, nor cached empty
 `theorems` list establishes a required claim. Root law modules and captured
@@ -180,7 +184,7 @@ private scratch/caches, no unrelated credentials, and bounded output for builds,
 proof elaboration, independent checking, and target execution. Record platform
 limitations; `System.cmd` or a prompt restriction is not isolation.
 
-Call `Lynx.Laws.verify(..., export: fresh_path)` for evidence, which bypasses
+Call `Lynx.verify(beam, laws, export: fresh_path)` for evidence, which bypasses
 Lynx's verification cache at the baseline. Use a new empty per-attempt output
 location: a failed run can leave an older export untouched. Check every report,
 required declaration, and export binding before invoking the pinned toolchain's

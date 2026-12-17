@@ -1,6 +1,9 @@
 # Phase 04 — Capture isolated builds and implementation provenance
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
+
+The [shelved draft](https://github.com/houllette/pudding/pull/6) is prior work.
+The pilot reads a trusted precompiled host and does not qualify this gate.
 
 **Depends on:** Passed phases 01–03 and current prerequisite handoffs.
 

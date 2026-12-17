@@ -1,82 +1,64 @@
 # Pudding
 
-An Elixir security verification toolkit that integrates with Mix to discover
-security properties, find counterexamples, and generate independently checked
-formal proofs tied to actual implementations.
+Pudding is a set of security contracts, executable examples and a **maintainer review pilot** for [Lynx](https://hex.pm/packages/lynx/0.4.0). Start with a concrete property and a direct Lynx proof. Use the Mix tasks here to inspect which claims were checked, compare two builds and reproduce an export.
 
-Pudding is built on precise execution semantics and a growing collection of
-reusable lemmas and verified library contracts, with the aim of making
-increasingly complex code practical to verify. The long-term goal is autonomous
-analysis and patch generation, with incremental verification in CI and explicit
-reporting of what is **proved**, **assumed**, **unsupported**, or **unknown**.
+In this checkout start at `proof/pilot/README.md`. The [pilot decision and measurements](https://github.com/houllette/pudding/blob/main/proof/pilot/HANDOFF.md) explain why the broader [implementation plan](https://github.com/houllette/pudding/blob/main/implementation/README.md) is paused. The [ten-advisory study](https://github.com/houllette/pudding/blob/main/proof/pilot/advisories/README.md) connects the examples to published Elixir fixes and identifies what these methods leave open.
 
-> Status: early development. There is no stable API yet.
+## What you can check
 
-The [implementation plan](implementation/README.md) organizes the work into ordered
-phases for dedicated agent runs, with validation gates and handoff requirements.
+| Example | Claim and limit |
+| --- | --- |
+| [Archive-path validator](https://github.com/houllette/pudding/blob/main/test/fixtures/contracts/README.md) | Exact byte policy on binaries and a separate error result on nonbinaries. Filesystem interpretation and extraction are outside the contract. |
+| [Plug.HTML](https://github.com/houllette/pudding/blob/main/proof/pilot/plug/predicates.ex) | Exact substitution for five bytes in the string and iodata APIs, plus synthetic composition around fixed markup. Rendering context still matters. |
+| [Bandit](https://github.com/houllette/pudding/blob/main/proof/pilot/bandit/predicates.ex) | Exact field-value byte classifier, with separate finite checks at the HTTP/2 caller. |
+| [Absinthe](https://github.com/houllette/pudding/blob/main/proof/pilot/absinthe/predicates.ex) | Prefix handling, normal return and a bound on the size of a converted field name in a fixed Hex release. A separate [direct example](https://github.com/houllette/pudding/blob/main/proof/pilot/diagnostic/run.exs) checks the large-integer diagnostic. [Seven finite regressions](https://github.com/houllette/pudding/blob/main/proof/pilot/advisories/README.md#seven-finite-regressions-on-the-same-release) cover validation, projection and variable handling. |
+| [Work and output](https://github.com/houllette/pudding/blob/main/proof/pilot/budget/predicates.ex) | Two synthetic previews with the same bounded output. Function-call counts show how different the work can be. |
 
-## Completed phases and interfaces
+A checked law describes the translated model under the recorded assumptions. Compiler correspondence, model conformance, deployment identity, time and memory costs remain separate questions. Only the original archive policy has a recorded acceptance. All pilot bindings are candidates. **No command here issues a product `proved` receipt.**
 
-**Phases 01–03 are complete.** The
-[accepted archive-path byte contract](test/fixtures/contracts/README.md) has
-an independent executable reference, `Pudding.Contracts.PathPolicy.expected/1`,
-and [ordinary vulnerable/fixed consumer fixtures](test/fixtures/projects/archive_path/README.md).
-The fixed validator's full-domain binary law and separate nonbinary wrapper law
-are now [proved and independently replayed through six checkers](https://github.com/houllette/pudding/blob/main/implementation/03-validator-proof/HANDOFF.md).
-[Proof sources, controls and replay instructions](https://github.com/houllette/pudding/blob/main/proof/validator/README.md) retain
-the exact accepted policy, normal-return obligations and artifact identities.
-These are direct model proofs, not verified compiler/translation correspondence,
-a filesystem or safe-extraction guarantee, or product `proved` receipts.
+## Try a local review
 
-[`Pudding.Result`](docs/verification/results.md) defines a versioned observation
-schema with separate outcome, assumed premises, approval, conformance and freshness.
-It cannot issue `proved` receipts. General build capture begins in Phase 04;
-trusted product evidence checking remains Phase 06. Phases 04–13 are not started.
+Use a trusted checkout. These commands execute the build, Elixir checks and Lean proof code. Review the plan, its input hashes, the proof sources and the pin before trusting them. Keep the pin outside any proposed change.
+
+Install the versions in [`.tool-versions`](https://github.com/houllette/pudding/blob/main/.tool-versions) with `mise install` or `asdf install`. Put the toolchain from [`lean-toolchain`](https://github.com/houllette/pudding/blob/main/lean-toolchain) on `PATH` before compiling Lynx. Use an environment with GNU `timeout` and `sha256sum`.
+
+```sh
+mix deps.get --check-locked
+mix compile --warnings-as-errors
+mkdir -p tmp
+pin=ca0764f421f19a371b705a9d70a9fdb45106b429611615e837b1236b72bbca38
+mix pudding.review --plan proof/pilot/plug/plan.json --pin "$pin" --out tmp/plug-review
+```
+
+Use a new output directory for every run. The report lists the exact obligations, target functions, assumptions, exclusions, finite BEAM samples, bundle ID, export hash and replay command. Save the ID independently. Add `--json` for machine-readable output or both `--against OLD_DIRECTORY --previous-id OLD_ID` to see changes.
+
+Run the printed `mix pudding.replay` command in the same compiled environment. Independent checking requires Linux with working bubblewrap or a trusted local Linux image specified by ID. The [pilot guide](https://github.com/houllette/pudding/blob/main/proof/pilot/README.md) covers both, the standalone direct CI scripts and the full comparison. Successful replay leaves the [product observation](docs/verification/results.md) at `unknown`.
+
+## Use in another Mix project
+
+Pudding is an experimental library. A local proof host can opt into both dependencies in dev. Replace the example path with the trusted checkout.
+
+```elixir
+[
+  {:pudding, path: "../pudding", only: :dev, runtime: false},
+  {:lynx, "~> 0.4.0", only: :dev, runtime: false}
+]
+```
+
+Keep the host lock and toolchain pinned. A [production policy-only consumer](https://github.com/houllette/pudding/blob/main/test/fixtures/projects/policy_only/mix.exs) can use `Pudding.Contracts.PathPolicy.expected/1` without installing Lynx. Existing proof hosts that used Lynx transitively need the explicit dependency.
 
 ## Development
 
-Erlang and Elixir versions are pinned in [`.tool-versions`](https://github.com/houllette/pudding/blob/main/.tool-versions);
-install them with `mise install` (or `asdf install`). Put the Lean and Lake
-toolchain in [`lean-toolchain`](https://github.com/houllette/pudding/blob/main/lean-toolchain) on `PATH` before compiling Lynx.
-
 ```sh
-mix deps.get
-iex -S mix        # load the library in a shell
+mix test --warnings-as-errors
+mix precommit
+mix dialyzer
 ```
 
-## Tests and checks
+`mix precommit` covers audits, compilation, formatting, lint, usage rules, compile-time dependencies, docs, unit tests and production consumers. CI also exercises the proof examples, controls, workflow lint and Dialyzer. PR checks use editable code and pins. Run independent qualification separately. The [original validator evidence](https://github.com/houllette/pudding/blob/main/proof/validator/README.md) retains its own recipe and scope.
 
-```sh
-mix test                              # the suite
-mix test test/path/to/file_test.exs   # one file
-mix precommit                         # everything CI checks, in one go
-```
-
-`mix precommit` runs the dependency audits, a warnings-as-errors compile,
-formatting, Credo, the usage-rules sync, the compile-time dependency check,
-docs, the root tests, and ordinary production archive-path consumer qualification.
-Run it before opening a PR; CI also runs Dialyzer and platform-specific checks,
-so a local pass alone does not establish a green remote CI run. Dialyzer is slow,
-so it runs in CI only by default; run `mix dialyzer` locally when you want it.
-
-## Agent tooling
-
-[`AGENTS.md`](https://github.com/houllette/pudding/blob/main/AGENTS.md) holds the guidance for coding agents (`CLAUDE.md`
-points at it). The block at its end is generated from dependencies — refresh it
-with `mix usage_rules.sync --yes` after changing deps.
-
-[Tidewave](https://github.com/tidewave-ai/tidewave_phoenix) lets an agent work
-against the running project: evaluate code in it, read its logs, and pull docs
-pinned to the exact locked dependency versions. Start it with:
-
-```sh
-mix tidewave      # serves the MCP endpoint on http://localhost:4000/tidewave/mcp
-```
-
-`.mcp.json` registers that endpoint for Claude Code. It stays pending until you
-approve it in an interactive `claude` session, and it only answers while
-`mix tidewave` is running. `/mcp` confirms the connection.
+[Agent instructions](https://github.com/houllette/pudding/blob/main/AGENTS.md) include generated usage rules. Run `mix usage_rules.sync --yes` after dependency changes. `mix tidewave` serves local development tooling on loopback at `http://localhost:4000/tidewave/mcp`.
 
 ## License
 
-MIT — see [LICENSE](https://github.com/houllette/pudding/blob/main/LICENSE).
+[MIT](https://github.com/houllette/pudding/blob/main/LICENSE) for Pudding. The [advisory metadata](https://github.com/houllette/pudding/blob/main/proof/pilot/advisories/README.md#selection-and-attribution) has separate attribution and licensing.

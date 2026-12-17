@@ -8,7 +8,9 @@ External research is context, not local validation or a dependency decision.
 
 ## Lynx: primary implementation map
 
-The current [Lynx Hex release](https://hex.pm/packages/lynx/0.4.0) exposes
+The [pilot](../proof/pilot/README.md) uses the public APIs in the pinned
+[release source](https://github.com/josevalim/lynx/blob/v0.4.0/lib/lynx.ex).
+The [Lynx Hex release](https://hex.pm/packages/lynx/0.4.0) exposes
 `Lynx.verify/3` for verification and directory-based postludes. Check `mix.lock`
 and `lean-toolchain` for the current pins. The source map below records the
 historical phase baseline.

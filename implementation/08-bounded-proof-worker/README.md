@@ -1,6 +1,6 @@
 # Phase 08 — Constrain untrusted proof search
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
 
 **Depends on:** Passed phases 01–07 and current prerequisite handoffs.
 

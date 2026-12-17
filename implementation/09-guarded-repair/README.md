@@ -1,6 +1,6 @@
 # Phase 09 — Repair behind the unchanged accepted contract
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
 
 **Depends on:** Passed phases 01–08 and current prerequisite handoffs.
 

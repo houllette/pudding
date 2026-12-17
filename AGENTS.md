@@ -2,14 +2,17 @@
 
 ## Project overview
 
-Pudding is an Elixir security verification toolkit that integrates with Mix to
-discover security properties, find counterexamples, and generate independently
-checked formal proofs tied to actual implementations. It is built on precise
-execution semantics and a growing collection of reusable lemmas and verified
-library contracts, with the aim of making increasingly complex code practical
-to verify. The long-term goal is autonomous analysis and patch generation, with
-incremental verification in CI and explicit reporting of what is proved,
-assumed, unsupported, or unknown.
+Pudding is a collection of security contracts, direct Lynx proofs and a
+maintainer review pilot for trusted Mix projects. Start with
+[the pilot](proof/pilot/README.md) and its [decision](proof/pilot/HANDOFF.md).
+The numbered roadmap is paused after Phase 03. Do not treat later assignments
+as the active work queue. Direct proof authoring, evidence and regression
+examples are in scope. Autonomous discovery, repair and evidence reuse are deferred.
+
+Review plans and their executable inputs require independent pins. The only
+accepted policy is the frozen archive contract. Every pilot binding remains
+a candidate. Keep proved, assumed, unsupported and unknown claims explicit.
+Neither review nor independent replay authorizes a product proof receipt.
 
 It's a library (`mix new`, no supervision tree): other projects pull it in as a
 dependency and drive it through Mix. If it grows long-lived processes (solver
@@ -56,9 +59,9 @@ workaround or duplicate implementation.
 
 ## Commands
 
-Everything below is bundled into one alias. **Run `mix precommit` when you
-think you're done** — it runs the same checks CI runs, so a green `precommit`
-means a green PR.
+The routine checks are bundled into one alias. **Run `mix precommit` when you
+think you're done.** CI also checks Dialyzer, workflow lint and the pilot
+examples. Independent replay is a separate local qualification.
 
 | Task | Command |
 | --- | --- |

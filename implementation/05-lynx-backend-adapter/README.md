@@ -1,6 +1,6 @@
 # Phase 05 — Integrate Lynx reports, support, and conformance
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
 
 **Depends on:** Passed phases 01–04 and current prerequisite handoffs.
 
@@ -18,7 +18,7 @@ mismatches without recreating Lynx's runtime or treating report success as a rec
 ## Work
 
 1. Construct trusted law modules from the accepted predicates and fixed domain;
-   insert proof bodies only in designated positions. Invoke `Lynx.Laws.verify/2`
+   insert proof bodies only in designated positions. Invoke `Lynx.verify/3`
    with controlled law roots and captured callee/dependency code paths. Record
    exact options, generated source, actual required theorem inventory, and reports.
 2. Require every report to succeed and every required claim to be present. Exercise

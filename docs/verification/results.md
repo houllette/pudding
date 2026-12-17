@@ -3,9 +3,9 @@
 `Pudding.Result.new/1` validates a **complete observation map** with exactly the
 fields below. It does not run proofs, authenticate contracts/artifacts, inspect
 logs, replay witnesses, infer freshness or authorize receipts. `proved?/1` always
-returns false, including for forged maps/structs. Only phase 06's future trusted
-checker may issue product `proved` receipts. Source-level struct construction is
-not a security boundary; callers must not treat an `outcome` field as authority.
+returns false, including for forged maps/structs. The trusted checker envisioned
+in the paused roadmap has never qualified. Source-level struct construction
+cannot authorize a proof receipt.
 
 | Field | Meaning / allowed values |
 | --- | --- |
@@ -77,3 +77,18 @@ an accepted contract can have stale unknown evidence; tested agreement is not a
 universal theorem. Required-claim CI must later reject every missing, stale,
 unsupported, unknown or violated required obligation. No evidence consumer should
 authorize success from this observation-only version.
+
+## Maintainer review
+
+`mix pudding.review` records its observation under `review.metadata.observation`.
+A successful check uses `:direct_lynx`, `:unknown` and
+`:direct_proof_without_receipt`. The contract state describes the original
+policy record. The plan binding has a separate candidate label. The finite
+BEAM samples leave model conformance unassessed. Freshness describes the
+selected compiled inputs at the time of review.
+
+`mix pudding.replay` reproduces those inputs and checks the export independently.
+It reports checker identities and axioms separately and preserves the observation.
+A failed review or replay exits nonzero. With `--json`, recognized input and
+checker failures include a separate `error` object with outcome, reason and
+detail. A failure is never evidence that the target violated a policy.

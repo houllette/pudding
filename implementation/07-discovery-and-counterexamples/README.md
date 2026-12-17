@@ -1,6 +1,6 @@
 # Phase 07 — Discover candidates and replay concrete violations
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
 
 **Depends on:** Passed phases 01–06 and current prerequisite handoffs.
 

@@ -1,6 +1,6 @@
 # Phase 13 — Qualify the consumer and required-claim CI workflow
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
 
 **Depends on:** Passed phases 01–12 and current prerequisite handoffs.
 

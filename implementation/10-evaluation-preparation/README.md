@@ -1,6 +1,6 @@
 # Phase 10 — Freeze the evaluation corpus and protocol
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
 
 **Depends on:** Passed phases 01–09 and current prerequisite handoffs.
 

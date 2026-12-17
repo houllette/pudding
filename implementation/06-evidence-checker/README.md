@@ -1,6 +1,6 @@
 # Phase 06 — Authorize exact-contract evidence independently
 
-**State:** Not started.
+**Paused.** This gate is incomplete. See the [pilot decision](../../proof/pilot/HANDOFF.md).
 
 **Depends on:** Passed phases 01–05 and current prerequisite handoffs.
 

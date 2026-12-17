@@ -1,23 +1,24 @@
-# Pudding implementation plan
+# Implementation history and paused roadmap
 
-Pudding is a security workflow built on Lynx: reviewed executable contracts,
-real-BEAM counterexamples, implementation-bound proof evidence, and constrained
-repair. Lynx supplies Core-to-Lean translation, the Erlang runtime model, laws,
-and proof checking. Pudding does not maintain a second language semantics or
-translator.
+**The active work is [direct Lynx security examples and a small review pilot](../proof/pilot/README.md).**
+See the [decision and evidence](../proof/pilot/HANDOFF.md). Keep new contracts
+and proof improvements close to Lynx. The pilot covers trusted, precompiled
+inputs only. No product proof authority exists.
 
-This remains a plan for the security verifier, not an implemented verifier.
-**Phases 01–03 are complete** with evidence-backed handoffs:
+The first three gates have evidence-backed handoffs.
 [01 — Lynx foundation](01-lynx-foundation/HANDOFF.md),
-[02 — Contracts and fixtures](02-contracts-and-fixtures/HANDOFF.md), and
-[03 — Validator proof](03-validator-proof/HANDOFF.md).
-Phases **04–13 are not started**.
-The first feasibility milestone is now met: the actual binary path validator's
-full accepted contract and nonbinary wrapper independently replay. These direct
-model proofs are not product receipts or verified translation; general capture,
-adapter and evidence authority remain later gates.
+[02 — Contracts and fixtures](02-contracts-and-fixtures/HANDOFF.md) and
+[03 — Validator proof](03-validator-proof/HANDOFF.md) remain historical records
+at their stated revisions. The [Phase 04 draft](https://github.com/houllette/pudding/pull/6)
+is shelved. Its BEAM preflight and content-addressed manifest informed the pilot.
+**No gate in 04–13 has passed.**
 
-## Running a phase
+The assignments and gates below preserve the design for reference. They are
+paused. Revisit the assumptions, APIs, costs and ownership before restarting
+any part. The advisory sample and all pilot examples are development cases
+and must stay out of a held-out evaluation.
+
+## Original phase process
 
 Give one agent one numbered folder. Read its assignment with root
 [AGENTS.md](../AGENTS.md), [ARCHITECTURE.md](ARCHITECTURE.md), relevant
@@ -39,7 +40,7 @@ A phase may need several runs. Split unexpectedly large work into reviewed
 subtasks rather than omitting obligations. Preserve incomplete handoffs and
 validate identities before reusing any artifact.
 
-## Phase order
+## Original phase order
 
 Run in numeric order; each phase depends on all earlier passed phases. A failed
 or invalidated prerequisite blocks dependent assurance, even if its old code
@@ -49,7 +50,7 @@ still runs.
 | --- | --- | --- |
 | [01 — Lynx foundation](01-lynx-foundation/README.md) | Pinned backend/toolchain, clean build, trust inventory | **Passed** — [handoff/evidence](01-lynx-foundation/HANDOFF.md); ordinary consumer verifies and independently rechecks a small law on Linux ARM64 |
 | [02 — Contracts and fixtures](02-contracts-and-fixtures/README.md) | Reviewed byte policy, vulnerable/fixed Mix fixtures, result schema | **Passed** — [handoff/evidence](02-contracts-and-fixtures/HANDOFF.md); exact byte behavior, full-domain initial laws, and explicit owner acceptance; no universal proof yet |
-| [03 — Validator proof](03-validator-proof/README.md) | Direct Lynx proof of the real binary validator and wrapper | **Passed** — [handoff/evidence](03-validator-proof/HANDOFF.md); both full-domain laws independently replay through six checkers on Linux ARM64; go to Phase 04 |
+| [03 — Validator proof](03-validator-proof/README.md) | Direct Lynx proof of the real binary validator and wrapper | **Passed** — [handoff/evidence](03-validator-proof/HANDOFF.md); both full-domain laws independently replay through six checkers on Linux ARM64. Later gates are paused |
 | [04 — Build capture](04-build-capture/README.md) | Isolated ordinary-project capture and immutable manifests | Actual target/dependency artifacts and build inputs are bound |
 | [05 — Lynx backend adapter](05-lynx-backend-adapter/README.md) | Thin adapter, support inventory, targeted conformance checks | Exact required claims run against captured code; mismatches quarantine evidence |
 | [06 — Evidence checker](06-evidence-checker/README.md) | Isolated exact-contract checking and durable receipts | Hostile submissions, stale exports, and substituted inputs fail closed |

@@ -22,10 +22,10 @@ Hex archives, then fetches and verifies the published Lynx package in a dedicate
 Hex cache. The offline launcher supplies allowlisted source, starts without a
 network connection, and checks the production consumer lock against that cache.
 
-The current runner uses the published Lynx 0.4.0 package and Lean 4.36.0. The
-phase 01 results and pins below describe the retained historical run. The
-published backend requires fresh proof checks and separate evidence for its own
-build and toolchain.
+The current runner uses the published Lynx 0.4.0 package and Lean 4.36.0. See
+the [fresh pilot checks](../../proof/pilot/evidence/2026-12-17/README.md) for
+this combination. The phase 01 results and pins below describe the retained
+historical run.
 
 The output includes the input archive, exact scripts/Dockerfile, image
 identity, package inventory, source/BEAM/binary/export digests, generated Lean,
@@ -74,10 +74,19 @@ for build/lint/type checking; CI on that platform is not this ARM64 evidence.
 Phase 01 used Git and path dependencies. `mix hex.build`
 rejects the runtime Git Lynx dependency because Hex packages can depend only on
 Hex packages. This expected packaging restriction is not suppressed or called a
-package pass. Current `mix hex.build` can resolve the published Lynx dependency. Phase 13
-tracks standalone package qualification.
+package pass. The [current pilot](../../proof/pilot/README.md) gives proof hosts
+an explicit Lynx dependency. The Pudding package has no runtime Hex requirements.
+The local package checks do not qualify the paused Phase 13 gate.
 
 ## Claims and controls
+
+The current fixture checks `Elixir.Foundation.Laws._laws.«involution/2»` on
+canonical inputs. It also exercises Pudding's path policy and requires a false
+universal claim using `sorry` to fail in the expected law module with
+`sorryAx` and no export. CI runs these consumer tests in production mode.
+Use the offline recipe above for independent checks.
+
+## Historical phase 01 claims and controls
 
 The only positive obligation is
 `Elixir.Foundation.Laws.laws.«involution/2»`. Its two arguments range over **all
